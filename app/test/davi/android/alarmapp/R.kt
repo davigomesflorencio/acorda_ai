@@ -5,16 +5,14 @@ package davi.android.alarmapp
 @Suppress("ClassName", "ConstPropertyName")
 class R {
     object string {
-        const val mon = 1
-        const val tue = 2
-        const val wed = 3
-        const val thu = 4
-        const val fri = 5
-        const val sat = 6
-        const val sun = 7
-        const val silent = 8
-        const val unknown_sound = 9
-        const val error_playing_sound = 10
+        const val silent = 1
+        const val unknown_sound = 2
+        const val error_playing_sound = 3
+        const val alarm = 4
+        const val stop = 5
+        const val snooze = 6
+        const val notification_channel_name = 7
+        const val notification_channel_description = 8
     }
 
     object drawable {

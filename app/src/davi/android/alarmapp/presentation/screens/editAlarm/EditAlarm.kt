@@ -8,10 +8,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.wear.compose.material3.TimePicker
 import androidx.wear.compose.material3.TimePickerDefaults
-import davi.android.alarmapp.R
+import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.model.Alarm
 import davi.android.alarmapp.presentation.navigation.RouteEditDetailsAlarm
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
@@ -29,15 +28,6 @@ fun EditAlarm(
         )
     }
 
-    val sunString = stringResource(R.string.sun)
-    val monString = stringResource(R.string.mon)
-    val tueString = stringResource(R.string.tue)
-    val wedString = stringResource(R.string.wed)
-    val thuString = stringResource(R.string.thu)
-    val friString = stringResource(R.string.fri)
-    val satString = stringResource(R.string.sat)
-
-
     TimePicker(
         onTimePicked = {
             timePickerTime = it
@@ -49,13 +39,13 @@ fun EditAlarm(
             listDays.forEach { day ->
                 addAlarmViewModel.addToSelectedDays(day)
             }
-            addAlarmViewModel.dayDomingo.value = listDays.contains(sunString)
-            addAlarmViewModel.daySegunda.value = listDays.contains(monString)
-            addAlarmViewModel.dayTerca.value = listDays.contains(tueString)
-            addAlarmViewModel.dayQuarta.value = listDays.contains(wedString)
-            addAlarmViewModel.dayQuinta.value = listDays.contains(thuString)
-            addAlarmViewModel.daySexta.value = listDays.contains(friString)
-            addAlarmViewModel.daySabado.value = listDays.contains(satString)
+            addAlarmViewModel.dayDomingo.value = listDays.contains(Constants.DAY_SUN)
+            addAlarmViewModel.daySegunda.value = listDays.contains(Constants.DAY_MON)
+            addAlarmViewModel.dayTerca.value = listDays.contains(Constants.DAY_TUE)
+            addAlarmViewModel.dayQuarta.value = listDays.contains(Constants.DAY_WED)
+            addAlarmViewModel.dayQuinta.value = listDays.contains(Constants.DAY_THU)
+            addAlarmViewModel.daySexta.value = listDays.contains(Constants.DAY_FRI)
+            addAlarmViewModel.daySabado.value = listDays.contains(Constants.DAY_SAT)
 
             addAlarmViewModel.addVibration.value = alarm.vibration
             addAlarmViewModel.addSound.value = alarm.soundActive

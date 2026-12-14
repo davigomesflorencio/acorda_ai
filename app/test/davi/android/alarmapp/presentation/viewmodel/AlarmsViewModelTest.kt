@@ -6,6 +6,7 @@ import davi.android.alarmapp.domain.usecase.DeleteAlarmUseCase
 import davi.android.alarmapp.domain.usecase.GetAlarmsUseCase
 import davi.android.alarmapp.domain.usecase.ToggleAlarmUseCase
 import davi.android.alarmapp.domain.usecase.UpdateAlarmUseCase
+import davi.android.alarmapp.spyApplication
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -49,7 +50,7 @@ class AlarmsViewModelTest {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         every { getAlarmsUseCase() } returns alarmsFlow
         viewModel = AlarmsViewModel(
-            viewModelTestApplication(), getAlarmsUseCase, toggleAlarmUseCase, updateAlarmUseCase, deleteAlarmUseCase
+            spyApplication(), getAlarmsUseCase, toggleAlarmUseCase, updateAlarmUseCase, deleteAlarmUseCase
         )
     }
 

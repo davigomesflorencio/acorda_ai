@@ -8,6 +8,7 @@ import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.model.Alarm
 import davi.android.alarmapp.domain.usecase.SaveAlarmUseCase
 import davi.android.alarmapp.domain.usecase.UpdateAlarmUseCase
+import davi.android.alarmapp.spyApplication
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -59,7 +60,7 @@ class AddAlarmViewModelTest {
         every { RingtoneManager.getRingtone(any(), any()) } returns ringtone
         coEvery { saveAlarmUseCase(any()) } returns 1L
 
-        viewModel = AddAlarmViewModel(viewModelTestApplication(), saveAlarmUseCase, updateAlarmUseCase)
+        viewModel = AddAlarmViewModel(spyApplication(), saveAlarmUseCase, updateAlarmUseCase)
     }
 
     @After
@@ -72,7 +73,7 @@ class AddAlarmViewModelTest {
     fun `comeca com o toque padrao e os dias de segunda a domingo`() {
         assertEquals(defaultUri, viewModel.ringtoneUri.value)
         assertEquals("Toque", viewModel.ringtoneTitle.value)
-        assertEquals(weekDays, viewModel.listDays)
+        assertEquals(listOf("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"), viewModel.listDays)
     }
 
     @Test

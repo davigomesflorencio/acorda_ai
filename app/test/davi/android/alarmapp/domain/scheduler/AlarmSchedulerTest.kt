@@ -36,7 +36,7 @@ class AlarmSchedulerTest {
     }
 
     private fun scheduledTimes(): List<Calendar> = shadowOf(alarmManager).scheduledAlarms
-        .map { Calendar.getInstance().apply { timeInMillis = it.triggerAtTime } }
+        .map { Calendar.getInstance().apply { timeInMillis = it.triggerAtMs } }
 
     private fun scheduledDays(): Set<Int> = scheduledTimes().map { it.get(Calendar.DAY_OF_WEEK) }.toSet()
 

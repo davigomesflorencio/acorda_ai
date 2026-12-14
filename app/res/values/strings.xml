@@ -32,7 +32,10 @@
     <string name="thu">THU</string>
     <string name="fri">FRI</string>
     <string name="sat">SAT</string>
-    <string name="seg">SEG</string>
+    <string name="alarm">Alarm</string>
+    <string name="stop">Stop</string>
+    <string name="notification_channel_name">Alarms</string>
+    <string name="notification_channel_description">Notifications shown while an alarm is ringing</string>
     <string name="unknown_sound">Unknown Sound</string>
     <string name="config">Configurations</string>
     <string name="settings_title">Settings</string>
