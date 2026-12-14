@@ -113,6 +113,8 @@ class AlarmServiceTest {
         assertEquals(AlarmActivity::class.java.name, screen.component?.className)
         assertEquals("Trabalho", screen.getStringExtra(Constants.EXTRA_ALARM_LABEL))
         assertEquals(7L, screen.getLongExtra(Constants.ALARM_ID_EXTRA, -1))
+        // Without it the screen does not open by itself on Galaxy Watch
+        assertEquals(notification().contentIntent, notification().fullScreenIntent)
     }
 
     @Test

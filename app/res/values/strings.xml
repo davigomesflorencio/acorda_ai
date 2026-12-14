@@ -52,7 +52,7 @@
         \n\n2. Data stored on your watch\nYour alarms (time, days, ringtone, vibration and snooze) are stored only on your watch. The developer has no access to them.
         \n\n3. Internet\nThe app has no internet permission and does not connect to any server. The text font is provided by Google Play services.
         \n\n4. Permissions\nExact alarms, foreground service and start after reboot: ring at the right time, even after the watch restarts.
-        \n\nNotifications and vibration: alert you when an alarm rings.
+        \n\nNotifications, full-screen alerts and vibration: alert you when an alarm rings.
         \n\nAudio files: play the ringtone you choose. No audio file is copied or sent.
         \n\nNetwork state: added by the Android library that runs tasks in the background. It does not give internet access.
         \n\n5. System backup\nIf Android backup is on, your alarms may be included in the backup of your Google account, which you control.
