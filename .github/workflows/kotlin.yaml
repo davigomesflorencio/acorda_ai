@@ -1,4 +1,4 @@
-name: Build and Release AAB on GitHub
+name: Build and Release APK on GitHub
 
 on:
   push:
@@ -35,13 +35,13 @@ jobs:
           keyPassword=$SIGNING_KEY_PASSWORD
           EOF
 
-      - name: Build signed AAB
+      - name: Build signed APK
         env:
           KOTLIN_CLI_NO_WELCOME_BANNER: "1"
         run: |
           chmod +x kotlin
           ./kotlin test
-          ./kotlin package -m app
+          ./kotlin build -m app -v release
 
       - name: Get release version from tag
         id: get_version
@@ -52,8 +52,8 @@ jobs:
         with:
           tag_name: ${{ github.ref }}
           name: Release v${{ env.RELEASE_VERSION }}
-          body: "AAB release for version ${{ env.RELEASE_VERSION }}"
+          body: "APK release for version ${{ env.RELEASE_VERSION }}"
           files: |
-            build/tasks/_app_bundleAndroid/gradle-project/build/_app/outputs/bundle/release/*.aab
+            build/tasks/_app_buildAndroidRelease/gradle-project-release.apk
           draft: false
           prerelease: false
