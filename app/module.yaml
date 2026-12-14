@@ -1,5 +1,10 @@
 product: android/app
 
+repositories:
+  # Google's mirror: Maven Central answers 429 to the CI runners
+  - id: mavenCentral
+    url: https://maven-central.storage-download.googleapis.com/maven2
+
 dependencies:
   - bom: $libs.compose.bom
   - $libs.play.services.wearable

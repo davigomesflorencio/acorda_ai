@@ -5,7 +5,7 @@ platform :android do
   # Wear OS has its own tracks on Google Play: the plain names ("internal", "production") are the phone ones
   desc "Send the AAB to the Wear OS internal testing track"
   lane :beta do |options|
-    send_to_play(aab: options.fetch(:aab), track: "wear:qa", status: "completed")
+    send_to_play(aab: options.fetch(:aab), track: "wear:internal", status: "completed")
   end
 
   desc "Send the AAB to Wear OS production as a draft, to be published by hand on the Play Console"
