@@ -44,7 +44,7 @@ class PrivacyPolicyTest {
             PrivacyPolicy()
         }
         composeTestRule
-            .onNodeWithText("Privacy Policy : Acordai", substring = true)
+            .onNodeWithText("Privacy Policy: Acordaí", substring = true)
             .assertIsDisplayed()
     }
 
@@ -54,7 +54,7 @@ class PrivacyPolicyTest {
             PrivacyPolicy()
         }
         composeTestRule
-            .onNode(hasText("Wake Up!", substring = true))
+            .onNode(hasText("does not collect or share personal data", substring = true))
             .assertExists()
     }
 }

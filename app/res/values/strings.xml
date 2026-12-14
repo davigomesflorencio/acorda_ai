@@ -40,66 +40,39 @@
     <string name="config">Configurations</string>
     <string name="settings_title">Settings</string>
     <string name="about_title">About</string>
-    <string name="about_description">Wake Up! is a smart alarm app developed specifically for Wear OS devices. Its focus is to offer a modern, fluid, and visually appealing experience directly on your smartwatch, using the latest Android design and navigation standards.\n\nThis project was created as a practical demonstration of the application of Material 3 Expressive and Material Navigation 3, technologies that ensure a more intuitive and accessible interface aligned with current Android guidelines for wearable devices.</string>
+    <string name="about_description">Acordaí is an alarm clock made for Wear OS watches.\n\nRepeat alarms on the days you choose, pick the ringtone and vibration, and snooze for 5 minutes up to 3 times.\n\nIt works entirely on your watch: no account, no ads and no internet access.\n\nDeveloped by Davi Gomes Florencio\ndavigomesflorencio.com.br</string>
     <string name="terms_of_use">Terms of Use</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="app_version">App Version: %1$s</string>
     <string name="rate_app">Rate the App</string>
-    <string name="privacy_policy_title">Privacy Policy : Acordai</string>
+    <string name="privacy_policy_title">Privacy Policy: Acordaí</string>
     <string name="privacy_policy_content">
-        Last update: 09/06/2025\n\n
-        The Wake Up! application respects your privacy. This policy aims to clarify how your data is treated when using our app.
-1. Data Collection\n\n
-
-        Wake Up! does not collect, store, or share any personal user information.\n\n
-
-        The application works exclusively on your Wear OS smartwatch and does not communicate with external servers.\n\n
-        2. Permissions Used\n\n
-
-        The app requests only the necessary permissions to:\n\n
-
-        Set local alarms on your Wear OS device.\n\n
-        These permissions are used only for the basic functioning of the application and are not used for analysis, tracking, or advertising purposes.\n\n
-        3. Data Sharing\n\n
-
-        There is no data sharing with third parties. Wake Up! does not send, transmit, or share any user information with other companies, applications, or services.\n\n
-        4. Security\n\n
-
-        Although the application does not collect data, it is developed following good Android security practices to ensure integrity and proper functioning on your device.\n\n
-        5. Changes to this Policy\n\n
-
-        This policy may be updated if the apps operation changes in the future. Any changes will be informed on this page.\n\n
-
-        6. Contact\n\n
-
-        If you have any questions about this Privacy Policy, please contact us by email:\n\n
-
-        davigomesflorencio@gmail.com
+        Last updated: December 14, 2026
+        \n\n1. Data collected\nAcordaí does not collect or share personal data. There is no account, ads, analytics or tracking.
+        \n\n2. Data stored on your watch\nYour alarms (time, days, ringtone, vibration and snooze) are stored only on your watch. The developer has no access to them.
+        \n\n3. Internet\nThe app has no internet permission and does not connect to any server. The text font is provided by Google Play services.
+        \n\n4. Permissions\nExact alarms, foreground service and start after reboot: ring at the right time, even after the watch restarts.
+        \n\nNotifications and vibration: alert you when an alarm rings.
+        \n\nAudio files: play the ringtone you choose. No audio file is copied or sent.
+        \n\nNetwork state: added by the Android library that runs tasks in the background. It does not give internet access.
+        \n\n5. System backup\nIf Android backup is on, your alarms may be included in the backup of your Google account, which you control.
+        \n\n6. How to delete your data\nDelete the alarms in the app, clear the app data in the watch settings or uninstall the app.
+        \n\n7. Children\nThe app does not collect personal data from anyone, including children.
+        \n\n8. Changes\nChanges to this policy are published on the website, with the update date.
+        \n\n9. Contact\ndavigomesflorencio@gmail.com
+        \n\nThis policy is also available at davigomesflorencio.com.br/acordai/privacy-policy
     </string>
-    <string name="terms_of_use_title">Terms of Use: Acordaí!</string>
-    <string name="terms_of_use_content">These Terms of Use govern the use of the Wake Up! application ("the Application"). By accessing or using the Application, you agree to comply with and be bound by these Terms.\n\n
-        1. Use of the Application\n
-
-        The Application was developed to function as an alarm clock on Wear OS devices. You agree to use the Application only for lawful purposes and in accordance with these Terms.\n\n
-        2. Intellectual Property\n
-
-        All content, features, and functionality (including, but not limited to, all source code, text, graphics, logos, icons, images, and their selection and arrangement) are the property of Wake Up!, its licensors, or other providers of such material and are protected by copyright, trademark, patent, and other intellectual property laws.\n\n
-        3. Disclaimer of Warranties\n
-
-        The Application is provided "as is" and "as available," without warranties of any kind, express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, and non-infringement.\n
-
-        4. Limitation of Liability\n
-
-        Under no circumstances shall Wake Up!, its affiliates, its licensors, service providers, employees, agents, directors, and managers be liable for damages of any kind, under any legal theory, arising out of or in connection with your use, or inability to use, the Application.\n\n
-        5. Changes to the Terms of Use\n
-
-        We may revise and update these Terms of Use from time to time, at our sole discretion. All changes are effective immediately when we post them and apply to all access and use of the Application thereafter.\n\n
-        6. Applicable Law and Jurisdiction\n
-
-        These Terms of Use shall be governed by and construed in accordance with the laws of [Country/State where the developer is located], without giving effect to any principles of conflicts of law.\n\n
-        7. Contact\n
-
-        If you have any questions about these Terms of Use, please contact us by email: 📧 davigomesflorencio@gmail.com
+    <string name="terms_of_use_title">Terms of Use: Acordaí</string>
+    <string name="terms_of_use_content">
+        Last updated: December 14, 2026
+        \n\nThese Terms of Use govern the use of the Acordaí application (\"the Application\"). By accessing or using the Application, you agree to comply with and be bound by these Terms.
+        \n\n1. Use of the Application\nThe Application was developed to function as an alarm clock on Wear OS devices. You agree to use the Application only for lawful purposes and in accordance with these Terms.
+        \n\n2. Intellectual Property\nAll content, features, and functionality (including, but not limited to, all source code, text, graphics, logos, icons, images, and their selection and arrangement) are the property of Acordaí, its licensors, or other providers of such material and are protected by copyright, trademark, patent, and other intellectual property laws.
+        \n\n3. Disclaimer of Warranties\nThe Application is provided \"as is\" and \"as available,\" without warranties of any kind, express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, and non-infringement.
+        \n\n4. Limitation of Liability\nUnder no circumstances shall Acordaí, its affiliates, its licensors, service providers, employees, agents, directors, and managers be liable for damages of any kind, under any legal theory, arising out of or in connection with your use, or inability to use, the Application.
+        \n\n5. Changes to the Terms of Use\nWe may revise and update these Terms of Use from time to time, at our sole discretion. All changes are effective immediately when we post them and apply to all access and use of the Application thereafter.
+        \n\n6. Applicable Law and Jurisdiction\nThese Terms of Use shall be governed by and construed in accordance with the laws of Brazil, without giving effect to any principles of conflicts of law.
+        \n\n7. Contact\nIf you have any questions about these Terms of Use, please contact us by email: davigomesflorencio@gmail.com
     </string>
     <string name="github">github.com/davigomesflorencio</string>
     <string name="portfolio">davigomesflorencio.com.br</string>
