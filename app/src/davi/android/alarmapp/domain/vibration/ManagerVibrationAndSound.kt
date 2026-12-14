@@ -10,6 +10,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.annotation.RequiresPermission
 import androidx.core.net.toUri
+import davi.android.alarmapp.core.Constants
 
 class ManagerVibrationAndSound(val context: Context) {
 
@@ -25,8 +26,11 @@ class ManagerVibrationAndSound(val context: Context) {
     }
 
     fun setRingtone(uri: String) {
-        if (uri.isNotEmpty())
-            taskRingtone = RingtoneManager.getRingtone(context, uri.toUri())
+        if (uri == Constants.SILENT_RINGTONE)
+            taskRingtone = null
+        else if (uri.isNotEmpty())
+            // Keeps the default sound if the chosen one no longer exists
+            taskRingtone = RingtoneManager.getRingtone(context, uri.toUri()) ?: taskRingtone
     }
 
     fun playRingTone() {

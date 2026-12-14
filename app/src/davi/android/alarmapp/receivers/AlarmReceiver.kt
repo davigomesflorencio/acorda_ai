@@ -32,7 +32,7 @@ class AlarmReceiver : BroadcastReceiver(), KoinComponent {
             val isSoundEnabled = intent.getBooleanExtra(Constants.EXTRA_ALARM_SOUND_ENABLED, true) // Default to true if not found
             val isVibrationEnabled = intent.getBooleanExtra(Constants.EXTRA_ALARM_VIBRATION_ENABLED, true) // Default to true if not found
             val alarmRingtone = intent.getStringExtra(Constants.EXTRA_ALARM_RINGTONE_URI) ?: ""
-            val alarmLabel = intent.getStringExtra(Constants.EXTRA_ALARM_LABEL) ?: "Alarm"
+            val alarmLabel = intent.getStringExtra(Constants.EXTRA_ALARM_LABEL)?.ifBlank { null } ?: "Alarm"
 
             val formattedTime = if (hour != -1 && minute != -1) {
                 String.format(Locale.getDefault(), "%02d:%02d", hour, minute)
@@ -48,15 +48,11 @@ class AlarmReceiver : BroadcastReceiver(), KoinComponent {
             if (isVibrationEnabled)
                 managerVibrationAndSound.vibrateDevice()
 
-            sendNotification(context, "Alarm : $formattedTime", alarmId, intent.getIntExtra(Constants.EXTRA_SNOOZE_COUNT, 0))
+            sendNotification(context, "$alarmLabel : $formattedTime", alarmId, intent.getIntExtra(Constants.EXTRA_SNOOZE_COUNT, 0))
 
         } else if (intent.action == Constants.NOTIFICATION_INTENT_ACTION_STOP_ALARM) {
-            val alarmId = intent.getIntExtra(Constants.EXTRA_ALARM_ID, -1) // Get ID if needed
-            val hour = intent.getIntExtra(Constants.EXTRA_ALARM_TIME_HOUR, -1)
-            val minute = intent.getIntExtra(Constants.EXTRA_ALARM_TIME_MINUTE, -1)
             val isSoundEnabled = intent.getBooleanExtra(Constants.EXTRA_ALARM_SOUND_ENABLED, true) // Default to true if not found
             val isVibrationEnabled = intent.getBooleanExtra(Constants.EXTRA_ALARM_VIBRATION_ENABLED, true) // Default to true if not found
-            val alarmLabel = intent.getStringExtra(Constants.EXTRA_ALARM_LABEL) ?: "Alarm"
 
             if (isSoundEnabled)
                 managerVibrationAndSound.stopRingTone()

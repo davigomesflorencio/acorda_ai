@@ -8,9 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.core.net.toUri
 import androidx.wear.compose.material3.TimePicker
 import androidx.wear.compose.material3.TimePickerDefaults
 import davi.android.alarmapp.R
@@ -25,7 +23,6 @@ fun EditAlarm(
     backStack: SnapshotStateList<Any>,
     alarm: Alarm
 ) {
-    val context = LocalContext.current
     var timePickerTime by remember {
         mutableStateOf(
             LocalTime.of(alarm.hour, alarm.min)
@@ -64,7 +61,7 @@ fun EditAlarm(
             addAlarmViewModel.addSound.value = alarm.soundActive
             addAlarmViewModel.addSnooze.value = alarm.snoozeActive
 
-            addAlarmViewModel.ringtoneTitle.value = addAlarmViewModel.getRingtoneTitle(context, alarm.ringtone.toUri())
+            addAlarmViewModel.loadRingtone(alarm.ringtone)
             backStack.add(RouteEditDetailsAlarm(alarm))
         },
         initialTime = timePickerTime,

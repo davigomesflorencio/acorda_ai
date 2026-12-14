@@ -9,9 +9,11 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import davi.android.alarmapp.R
+import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.model.Alarm
 import davi.android.alarmapp.domain.usecase.SaveAlarmUseCase
 import davi.android.alarmapp.domain.usecase.UpdateAlarmUseCase
@@ -84,6 +86,16 @@ class AddAlarmViewModel(
             appContext.getString(R.string.silent)
         }
         stopPreview()
+    }
+
+    fun loadRingtone(ringtone: String) {
+        onRingtoneSelected(
+            when (ringtone) {
+                Constants.SILENT_RINGTONE -> null
+                "" -> getDefaultRingtoneUri(RingtoneManager.TYPE_ALARM)
+                else -> ringtone.toUri()
+            }
+        )
     }
 
     fun playPreview(uri: Uri?) {
