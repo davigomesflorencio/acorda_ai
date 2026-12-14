@@ -1,9 +1,6 @@
 package davi.android.alarmapp.presentation.screens.alarms
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -12,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -30,7 +26,7 @@ import androidx.wear.compose.material3.Text
 import davi.android.alarmapp.R
 import davi.android.alarmapp.domain.model.Alarm
 import davi.android.alarmapp.presentation.navigation.RouteEditAlarm
-import davi.android.alarmapp.presentation.screens.detailsAlarm.DayOfWeekIcon
+import davi.android.alarmapp.presentation.screens.detailsAlarm.DaysOfWeek
 import davi.android.alarmapp.presentation.viewmodel.AlarmsViewModel
 
 @Composable
@@ -98,33 +94,10 @@ fun AlarmItem(
             },
             secondaryLabel = {
                 if (alarm.repeatDays.isNotBlank())
-                    Column(modifier = Modifier.padding(vertical = 5.dp)) {
-                        Row(
-                            horizontalArrangement = Arrangement.Center, // Space between day icons
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            alarmsViewModel.listDays.subList(0, 4).forEachIndexed { index, initial ->
-                                DayOfWeekIcon(
-                                    dayInitial = initial.take(1),
-                                    isSelected = alarm.repeatDays.split(",").contains(initial),
-                                    modifier = Modifier.padding(horizontal = 1.2.dp)
-                                )
-                            }
-                        }
-                        Spacer(Modifier.height(3.dp))
-                        Row(
-                            horizontalArrangement = Arrangement.Center, // Space between day icons
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            alarmsViewModel.listDays.subList(4, 7).forEachIndexed { index, initial ->
-                                DayOfWeekIcon(
-                                    dayInitial = initial.substring(0, 1),
-                                    isSelected = alarm.repeatDays.split(",").contains(initial),
-                                    modifier = Modifier.padding(horizontal = 1.2.dp)
-                                )
-                            }
-                        }
-                    }
+                    DaysOfWeek(
+                        days = alarmsViewModel.listDays,
+                        selectedDays = alarm.repeatDays.split(",")
+                    )
             },
             checked = state.value,
             onCheckedChange = {
