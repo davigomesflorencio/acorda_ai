@@ -8,10 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.toShape
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -24,23 +21,21 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.RoundedPolygon
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
-import androidx.wear.compose.material.Text
-import androidx.wear.compose.material.ToggleButton
-import androidx.wear.compose.material.ToggleButtonDefaults
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.EdgeButtonSize
 import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.TextToggleButton
+import androidx.wear.compose.material3.TextToggleButtonDefaults
 import davi.android.alarmapp.R
 import davi.android.alarmapp.presentation.navigation.RouteSplash
 import davi.android.alarmapp.presentation.theme.AlarmAppTheme
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AlarmDaysWeekScreen(
     addAlarmViewModel: AddAlarmViewModel = viewModel(),
@@ -50,8 +45,8 @@ fun AlarmDaysWeekScreen(
     val horizontalPadding = LocalConfiguration.current.screenWidthDp.dp * 0.052f
     val verticalPadding = LocalConfiguration.current.screenHeightDp.dp * 0.16f
 
-    val toggleBtColor = ToggleButtonDefaults.toggleButtonColors(
-        checkedBackgroundColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+    val toggleBtColor = TextToggleButtonDefaults.colors(
+        checkedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
     )
 
     var dayDomingo by addAlarmViewModel.dayDomingo
@@ -105,7 +100,7 @@ fun AlarmDaysWeekScreen(
         ) {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ToggleButton(
+                    TextToggleButton(
                         checked = dayDomingo,
                         onCheckedChange = {
                             dayDomingo = !dayDomingo
@@ -115,7 +110,6 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(sunString)
                             }
                         },
-                        shape = RoundedPolygon(MaterialShapes.Cookie6Sided).toShape(0),
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -123,7 +117,7 @@ fun AlarmDaysWeekScreen(
                             style = MaterialTheme.typography.labelSmall
                         )
                     }
-                    ToggleButton(
+                    TextToggleButton(
                         checked = daySegunda,
                         onCheckedChange = {
                             daySegunda = !daySegunda
@@ -133,7 +127,6 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(monString)
                             }
                         },
-                        shape = RoundedPolygon(MaterialShapes.Cookie6Sided).toShape(0),
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -145,7 +138,7 @@ fun AlarmDaysWeekScreen(
             }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ToggleButton(
+                    TextToggleButton(
                         checked = dayTerca,
                         onCheckedChange = {
                             dayTerca = !dayTerca
@@ -155,7 +148,6 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(tueString)
                             }
                         },
-                        shape = RoundedPolygon(MaterialShapes.Cookie6Sided).toShape(0),
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -163,7 +155,7 @@ fun AlarmDaysWeekScreen(
                             style = MaterialTheme.typography.labelSmall
                         )
                     }
-                    ToggleButton(
+                    TextToggleButton(
                         checked = dayQuarta,
                         onCheckedChange = {
                             dayQuarta = !dayQuarta
@@ -173,7 +165,6 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(wedString)
                             }
                         },
-                        shape = RoundedPolygon(MaterialShapes.Cookie6Sided).toShape(0),
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -181,7 +172,7 @@ fun AlarmDaysWeekScreen(
                             style = MaterialTheme.typography.labelSmall
                         )
                     }
-                    ToggleButton(
+                    TextToggleButton(
                         checked = dayQuinta,
                         onCheckedChange = {
                             dayQuinta = !dayQuinta
@@ -191,7 +182,6 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(thuString)
                             }
                         },
-                        shape = RoundedPolygon(MaterialShapes.Cookie6Sided).toShape(0),
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -203,7 +193,7 @@ fun AlarmDaysWeekScreen(
             }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ToggleButton(
+                    TextToggleButton(
                         checked = daySexta,
                         onCheckedChange = {
                             daySexta = !daySexta
@@ -213,7 +203,6 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(friString)
                             }
                         },
-                        shape = RoundedPolygon(MaterialShapes.Cookie6Sided).toShape(0),
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -221,7 +210,7 @@ fun AlarmDaysWeekScreen(
                             style = MaterialTheme.typography.labelSmall
                         )
                     }
-                    ToggleButton(
+                    TextToggleButton(
                         checked = daySabado,
                         onCheckedChange = {
                             daySabado = !daySabado
@@ -231,7 +220,6 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(satString)
                             }
                         },
-                        shape = RoundedPolygon(MaterialShapes.Cookie6Sided).toShape(0),
                         colors = toggleBtColor
                     ) {
                         Text(

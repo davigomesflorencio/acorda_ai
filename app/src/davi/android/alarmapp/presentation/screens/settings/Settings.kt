@@ -11,14 +11,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PrivacyTip
-import androidx.compose.material.icons.filled.StarRate
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Lock
+import androidx.wear.compose.material3.Icon
+import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
@@ -121,7 +121,7 @@ fun Settings(
                         .fillMaxWidth(),
                 ) {
                     Icon(
-                        Icons.Default.PrivacyTip,
+                        Icons.Default.Lock,
                         contentDescription = "Icon privacy policy",
                         tint = MaterialTheme.colorScheme.secondary
                     )
@@ -141,7 +141,7 @@ fun Settings(
                         .fillMaxWidth(),
                 ) {
                     Icon(
-                        Icons.Default.Apps,
+                        Icons.Default.Settings,
                         contentDescription = "App version",
                         tint = MaterialTheme.colorScheme.secondary
                     )
@@ -176,7 +176,7 @@ fun Settings(
                     )
                 ) {
                     Icon(
-                        Icons.Default.StarRate,
+                        Icons.Default.Star,
                         contentDescription = "Rate app",
                         tint = MaterialTheme.colorScheme.secondary
                     )
