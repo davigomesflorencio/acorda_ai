@@ -44,8 +44,8 @@ This project serves as a practical demonstration of **Material 3 Expressive** an
 - **Navigation**: Material Navigation 3 (State-of-the-art navigation library)
 - **Dependency Injection**: Koin (Modular and lightweight DI)
 - **Local Database**: Room (Persistent storage for alarms)
-- **Background Work**: WorkManager (Reliable alarm scheduling)
-- **Analytics**: Microsoft Clarity (Performance monitoring and user insights)
+- **Alarm Scheduling**: AlarmManager (Exact alarms, rescheduled after a reboot)
+- **Background Work**: WorkManager (Stop and snooze actions)
 - **Build**: [Kotlin Toolchain](https://kotlin-toolchain.org/) (`./kotlin`, configured in `project.yaml` and `app/module.yaml`)
 - **CI/CD**: GitHub Actions (Automated signed APK releases)
 
@@ -82,11 +82,11 @@ Clean Architecture with MVVM. Dependencies point inward: `presentation` -> `doma
 | Layer | Package | Contents |
 |-------|---------|----------|
 | Presentation | `presentation` | Compose screens, navigation, `AddAlarmViewModel`, `AlarmsViewModel` |
-| Domain | `domain` | Use cases (`Save`, `Update`, `Delete`, `Toggle`, `GetAlarms`, `GetAlarmById`), `AlarmRepository`, scheduler, notification, vibration and sound |
+| Domain | `domain` | Use cases (`Save`, `Update`, `Delete`, `Toggle`, `Snooze`, `GetAlarms`, `GetAlarmById`, `RescheduleAlarms`, `RescheduleRepeatingAlarm`), `AlarmRepository`, scheduler, notification, vibration and sound |
 | Data | `data` | Room database, `AlarmDao`, `AlarmRepositoryImpl` |
-| Android components | `receivers`, `worker` | `AlarmReceiver`, `WorkerTriggerReceiver`, `AlarmWorker` |
+| Android components | `receivers`, `worker` | `AlarmReceiver`, `RescheduleAlarmsReceiver`, `WorkerTriggerReceiver`, `AlarmWorker` |
 
-Every use case and repository has unit tests.
+Every use case, repository, view model, receiver and worker has unit tests.
 
 ## Project Structure
 
