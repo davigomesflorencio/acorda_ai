@@ -55,6 +55,8 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setOngoing(true)
+            // Since Android 14 ongoing notifications can be dismissed, which must also stop the alarm
+            .setDeleteIntent(stopAlarmTone(this))
             .addAction(
                 R.drawable.ic_baseline_stop_24,
                 getString(R.string.stop),

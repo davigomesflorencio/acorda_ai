@@ -2,9 +2,11 @@ package davi.android.alarmapp.domain.vibration
 
 import android.Manifest
 import android.content.Context
+import android.media.AudioAttributes
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -34,6 +36,11 @@ class ManagerVibrationAndSound(val context: Context) {
     }
 
     fun playRingTone() {
+        // Without the alarm usage the system mutes the sound when the app is in the background
+        taskRingtone?.audioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
         taskRingtone?.play()
     }
 
@@ -48,7 +55,8 @@ class ManagerVibrationAndSound(val context: Context) {
     fun vibrateDevice() {
         if (vibrator?.hasVibrator() == true) {
             val vibrationEffect = VibrationEffect.createWaveform(longArrayOf(0, 200, 100, 300), 0)
-            vibrator?.vibrate(vibrationEffect)
+            // Without the alarm usage the system ignores vibrations from the background
+            vibrator?.vibrate(vibrationEffect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM))
         }
     }
 
