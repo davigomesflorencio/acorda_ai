@@ -1,24 +1,35 @@
-name: Build and Release APK on GitHub
+name: Release
 
+# v1.6.0-beta (or v1.6.0-beta.2) goes to the Wear OS internal testing track; v1.6.0 goes to production as a draft.
+# Both also go to Firebase App Distribution and to a GitHub Release.
 on:
   push:
-    tags:
-      - "v*"  # Trigger on tags like v1.0.0, v2.3.5, etc.
-jobs:
-  build-and-distribute:
-    runs-on: ubuntu-latest
-    environment: DEV
+    tags: ["v*"]
 
-    env:
-      KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
-      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-      SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
-      SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-      FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: DEV
+    permissions:
+      contents: write
+    outputs:
+      prerelease: ${{ steps.version.outputs.prerelease }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Version from the tag
+        id: version
+        run: |
+          sh .github/scripts/test-version-from-tag.sh
+          sh .github/scripts/version-from-tag.sh "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
 
       # The Kotlin Toolchain provisions its own JDK, so no setup-java is needed.
       - name: Restore Kotlin Toolchain caches
@@ -33,8 +44,17 @@ jobs:
             kotlin-toolchain-${{ runner.os }}-
 
       - name: Restore keystore
+        env:
+          KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_FILE" | base64 -d > app/release.keystore
+          if [ -z "$KEYSTORE_FILE" ]; then
+            echo "::error::Secret KEYSTORE_FILE is not set"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_FILE" | base64 -d > app/release.keystore
           cat > app/keystore.properties <<EOF
           storeFile=release.keystore
           storePassword=$KEYSTORE_PASSWORD
@@ -43,22 +63,26 @@ jobs:
           EOF
 
       # Maven Central rate-limits CI runners (HTTP 429), so retry with backoff.
-      - name: Test and build signed APK
+      - name: Test and build signed APK and AAB
         env:
           KOTLIN_CLI_NO_WELCOME_BANNER: "1"
+          VERSION_NAME: ${{ steps.version.outputs.version }}${{ steps.version.outputs.suffix }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
         run: |
+          sh .github/scripts/set-version.sh "$VERSION_NAME" "$VERSION_CODE"
           chmod +x kotlin
           export KOTLIN_CLI_BOOTSTRAP_CACHE_DIR="$HOME/.kotlin-ci/bootstrap"
           retry() {
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5; do
               "$@" && return 0
               echo "Attempt $attempt failed: $*"
-              sleep $((attempt * 30))
+              sleep $((attempt * 45))
             done
             return 1
           }
           retry ./kotlin --shared-cache-dir="$HOME/.kotlin-ci/shared" test
           retry ./kotlin --shared-cache-dir="$HOME/.kotlin-ci/shared" build -m app -v release
+          retry ./kotlin --shared-cache-dir="$HOME/.kotlin-ci/shared" package -m app
 
       - name: Save Kotlin Toolchain caches
         if: always() && steps.cache.outputs.cache-hit != 'true'
@@ -67,19 +91,86 @@ jobs:
           path: |
             ~/.kotlin-ci/bootstrap
             ~/.kotlin-ci/shared
-          key: kotlin-toolchain-${{ runner.os }}-${{ hashFiles('kotlin', 'project.yaml', 'libs.versions.toml', 'app/module.yaml') }}
+          key: ${{ steps.cache.outputs.cache-primary-key }}
 
-      - name: Get release version from tag
-        id: get_version
-        run: echo "RELEASE_VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          cp build/tasks/_app_buildAndroidRelease/gradle-project-release.apk "acordai-$GITHUB_REF_NAME.apk"
+          cp build/tasks/_app_bundleAndroid/gradle-project-release.aab "acordai-$GITHUB_REF_NAME.aab"
+          gh release create "$GITHUB_REF_NAME" acordai-"$GITHUB_REF_NAME".{apk,aab} --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --prerelease="$PRERELEASE"
 
-      - name: Upload APK to GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Remove the keystore
+        if: always()
+        run: rm -f app/release.keystore app/keystore.properties
+
+  # Publishing is split from the build, so a failed upload can be run again on its own.
+  play:
+    needs: release
+    # the Ruby of .ruby-version has no build for the Ubuntu behind ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: DEV
+    steps:
+      - uses: actions/checkout@v5
         with:
-          tag_name: ${{ github.ref }}
-          name: Release v${{ env.RELEASE_VERSION }}
-          body: "APK release for version ${{ env.RELEASE_VERSION }}"
-          files: |
-            build/tasks/_app_buildAndroidRelease/gradle-project-release.apk
-          draft: false
-          prerelease: false
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          bundler-cache: true
+
+      - name: Send the AAB to Google Play
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SERVICE_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_JSON_KEY: ${{ runner.temp }}/play.json
+          LANE: ${{ needs.release.outputs.prerelease == 'true' && 'beta' || 'production' }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT" ]; then
+            echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON is not set"
+            exit 1
+          fi
+          printf '%s' "$SERVICE_ACCOUNT" > "$PLAY_JSON_KEY"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern '*.aab' --dir "$RUNNER_TEMP"
+          bundle exec fastlane android "$LANE" aab:"$RUNNER_TEMP/acordai-$GITHUB_REF_NAME.aab"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/play.json"
+
+  firebase:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: DEV
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          bundler-cache: true
+
+      - name: Send the APK to App Distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_JSON_KEY: ${{ runner.temp }}/firebase.json
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          FIREBASE_GROUPS: ${{ vars.FIREBASE_GROUPS }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT" ] || [ -z "$FIREBASE_APP_ID" ]; then
+            echo "::error::Secrets FIREBASE_SERVICE_ACCOUNT_JSON and FIREBASE_APP_ID are required"
+            exit 1
+          fi
+          printf '%s' "$SERVICE_ACCOUNT" > "$FIREBASE_JSON_KEY"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir "$RUNNER_TEMP"
+          bundle exec fastlane android firebase apk:"$RUNNER_TEMP/acordai-$GITHUB_REF_NAME.apk" notes:"Acordaí $GITHUB_REF_NAME"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase.json"

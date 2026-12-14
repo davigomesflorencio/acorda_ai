@@ -11,3 +11,12 @@ local.properties
 /build
 /app/keystore.properties
 /app/*.keystore
+
+# fastlane
+/fastlane/report.xml
+/fastlane/README.md
+/vendor/bundle
+/.bundle
+
+# Firebase (not used by the build)
+/app/google-services.json

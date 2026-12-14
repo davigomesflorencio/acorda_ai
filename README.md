@@ -47,7 +47,7 @@ This project serves as a practical demonstration of **Material 3 Expressive** an
 - **Alarm Scheduling**: AlarmManager (Exact alarms, rescheduled after a reboot)
 - **Background Work**: WorkManager (Stop and snooze actions)
 - **Build**: [Kotlin Toolchain](https://kotlin-toolchain.org/) (`./kotlin`, configured in `project.yaml` and `app/module.yaml`)
-- **CI/CD**: GitHub Actions (Automated signed APK releases)
+- **CI/CD**: GitHub Actions + fastlane (Google Play and Firebase App Distribution)
 
 ## Preview (v1.6.0)
 
@@ -130,6 +130,50 @@ keyPassword=...
 ```
 
 `./kotlin tool generate-keystore --properties-file app/keystore.properties` creates a new keystore from that file.
+
+### Releasing
+
+Pushing a tag tests, builds and publishes the app ([workflow](.github/workflows/kotlin.yaml), [fastlane](fastlane/Fastfile)):
+
+```bash
+git switch master && git pull
+git tag -a v1.6.0-beta -m "1.6.0 beta"
+git push origin v1.6.0-beta
+```
+
+| Tag | Google Play (Wear OS tracks) | Firebase App Distribution | GitHub Release |
+|-----|------------------------------|---------------------------|----------------|
+| `v1.6.0-beta`, `v1.6.0-beta.2` | Internal testing | Yes | Pre-release |
+| `v1.6.0` | Production, as a **draft** to publish by hand on the Play Console | Yes | Release |
+
+The tag sets the version, so `app/module.yaml` does not need to change: `v1.6.0-beta` becomes version `1.6.0-beta` with `versionCode` `1060000`, and `v1.6.0` becomes `1060099`.
+
+**Secrets**, in the `DEV` environment of the repository:
+
+| Secret | Content |
+|--------|---------|
+| `KEYSTORE_FILE` | Upload keystore, in base64 |
+| `KEYSTORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD` | Keystore credentials |
+| `PLAY_SERVICE_ACCOUNT_JSON` | JSON key of a service account with access to the app on the Play Console |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | JSON key of a service account with the *Firebase App Distribution Admin* role |
+| `FIREBASE_APP_ID` | Firebase id of the Android app (`1:...:android:...`) |
+
+Optional variable: `FIREBASE_GROUPS`, the tester groups separated by commas. Without it nobody is notified.
+
+**One-time setup**
+
+1. On Google Cloud, enable the *Google Play Android Developer API*, create a service account and download its JSON key. The same account can serve Play and Firebase.
+2. On the Play Console, in **Users and permissions**, invite the service account e-mail with permission to release this app to testing tracks and to production.
+3. On Firebase, add an Android app with the package `davi.android.alarmapp`, turn on **App Distribution** and create the tester group. Give the service account the *Firebase App Distribution Admin* role.
+4. Save the secrets:
+   ```bash
+   gh secret set PLAY_SERVICE_ACCOUNT_JSON --env DEV < play.json
+   gh secret set FIREBASE_SERVICE_ACCOUNT_JSON --env DEV < firebase.json
+   gh secret set FIREBASE_APP_ID --env DEV
+   gh variable set FIREBASE_GROUPS --env DEV --body "testers"
+   ```
+
+The Firebase tester app does not run on watches: download the APK on a phone or computer and install it with `adb install`. Play and Firebase builds are signed with different keys, so uninstall one before installing the other, which deletes the alarms.
 
 ### Known limitations
 
