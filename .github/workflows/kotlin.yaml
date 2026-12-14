@@ -73,10 +73,10 @@ jobs:
           chmod +x kotlin
           export KOTLIN_CLI_BOOTSTRAP_CACHE_DIR="$HOME/.kotlin-ci/bootstrap"
           retry() {
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5; do
               "$@" && return 0
               echo "Attempt $attempt failed: $*"
-              sleep $((attempt * 30))
+              sleep $((attempt * 45))
             done
             return 1
           }
