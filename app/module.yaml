@@ -1,0 +1,58 @@
+product: android/app
+
+dependencies:
+  - bom: $libs.compose.bom
+  - $libs.play.services.wearable
+  - $libs.ui
+  - $libs.ui.graphics
+  - $libs.ui.tooling.preview
+  - $libs.compose.material
+  - $libs.androidx.material3.android
+  - $libs.androidx.material.icons.extended
+  - $libs.androidx.navigation3.ui
+  - $libs.androidx.navigation3.runtime
+  - $libs.androidx.lifecycle.viewmodel.navigation3
+  - $kotlin.serialization.json
+  - $libs.androidx.room.ktx
+  - $libs.androidx.room.runtime
+  - $libs.androidx.ui.text.google.fonts
+  - $libs.androidx.work.runtime
+  - $libs.koin.work.manager
+  - $libs.compose.foundation
+  - $libs.wear.tooling.preview
+  - $libs.activity.compose
+  - $libs.core.splashscreen
+  - $libs.compose.material3
+
+test-dependencies:
+  - bom: $libs.compose.bom
+  - $libs.ui.test.junit4
+  - $libs.ui.test.manifest
+  - $libs.junit
+  - $libs.mockk
+  - $libs.robolectric
+  - $libs.kotlinx.coroutines.test
+
+settings:
+  compose:
+    enabled: true
+    version: 1.10.0
+  kotlin:
+    serialization: enabled
+    ksp:
+      processors:
+        - $libs.androidx.room.compiler
+      processorOptions:
+        room.schemaLocation: ./schemas
+  jvm:
+    release: 11
+  android:
+    applicationId: davi.android.alarmapp
+    namespace: davi.android.alarmapp
+    minSdk: 33
+    targetSdk: 36
+    compileSdk: 36
+    versionCode: 13
+    versionName: "1.5.4"
+    signing:
+      enabled: true
