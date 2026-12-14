@@ -5,13 +5,9 @@ import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.wear.compose.material3.MaterialTheme
@@ -152,40 +148,10 @@ fun DetailsAlarmScreen(
                                     style = MaterialTheme.typography.labelSmall
                                 )
                             else {
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(vertical = 5.dp)
-                                ) {
-                                    Row(
-                                        horizontalArrangement = Arrangement.Center, // Space between day icons
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        addAlarmViewModel.listDays.subList(0, 4).forEachIndexed { index, initial ->
-                                            DayOfWeekIcon(
-                                                dayInitial = initial.substring(0, 1),
-                                                isSelected = addAlarmViewModel.days.contains(initial)
-                                            )
-                                            Spacer(Modifier.width(6.dp))
-                                        }
-                                    }
-                                    Spacer(Modifier.height(3.dp))
-                                    Row(
-                                        horizontalArrangement = Arrangement.Center, // Space between day icons
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        addAlarmViewModel.listDays.subList(4, 7).forEachIndexed { index, initial ->
-                                            DayOfWeekIcon(
-                                                dayInitial = initial.take(1),
-                                                isSelected = addAlarmViewModel.days.contains(initial)
-                                            )
-                                            Spacer(Modifier.width(6.dp))
-                                        }
-                                    }
-                                }
+                                DaysOfWeek(
+                                    days = addAlarmViewModel.listDays,
+                                    selectedDays = addAlarmViewModel.days
+                                )
                             }
 
                         },
