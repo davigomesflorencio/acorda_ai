@@ -35,6 +35,7 @@ import davi.android.alarmapp.R
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.presentation.navigation.RouteSplash
 import davi.android.alarmapp.presentation.theme.AlarmAppTheme
+import davi.android.alarmapp.presentation.theme.CookieShape
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
 
 @Composable
@@ -47,8 +48,11 @@ fun AlarmDaysWeekScreen(
     val verticalPadding = LocalConfiguration.current.screenHeightDp.dp * 0.16f
 
     val toggleBtColor = TextToggleButtonDefaults.colors(
-        checkedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+        checkedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+        checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
     )
+
+    val toggleBtShapes = TextToggleButtonDefaults.shapes(CookieShape)
 
     var dayDomingo by addAlarmViewModel.dayDomingo
     var daySegunda by addAlarmViewModel.daySegunda
@@ -111,6 +115,7 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(Constants.DAY_SUN)
                             }
                         },
+                        shapes = toggleBtShapes,
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -128,6 +133,7 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(Constants.DAY_MON)
                             }
                         },
+                        shapes = toggleBtShapes,
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -149,6 +155,7 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(Constants.DAY_TUE)
                             }
                         },
+                        shapes = toggleBtShapes,
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -166,6 +173,7 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(Constants.DAY_WED)
                             }
                         },
+                        shapes = toggleBtShapes,
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -183,6 +191,7 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(Constants.DAY_THU)
                             }
                         },
+                        shapes = toggleBtShapes,
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -204,6 +213,7 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(Constants.DAY_FRI)
                             }
                         },
+                        shapes = toggleBtShapes,
                         colors = toggleBtColor
                     ) {
                         Text(
@@ -221,6 +231,7 @@ fun AlarmDaysWeekScreen(
                                 addAlarmViewModel.removeFromSelectedDays(Constants.DAY_SAT)
                             }
                         },
+                        shapes = toggleBtShapes,
                         colors = toggleBtColor
                     ) {
                         Text(

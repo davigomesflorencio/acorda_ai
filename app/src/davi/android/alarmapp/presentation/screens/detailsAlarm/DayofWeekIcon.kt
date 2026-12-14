@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import davi.android.alarmapp.presentation.theme.PillShape
 
 private val DAY_ICON_MAX_SIZE = 24.dp
 private const val DAYS_PER_ROW = 4
@@ -41,7 +41,7 @@ fun DayOfWeekIcon(
             .aspectRatio(1f)
             .background(
                 color = backgroundColor,
-                shape = CircleShape
+                shape = PillShape
             ),
         contentAlignment = Alignment.Center
     ) {
