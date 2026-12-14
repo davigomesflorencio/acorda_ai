@@ -6,6 +6,7 @@ import davi.android.alarmapp.domain.usecase.GetAlarmsUseCase
 import davi.android.alarmapp.domain.usecase.RescheduleAlarmsUseCase
 import davi.android.alarmapp.domain.usecase.RescheduleRepeatingAlarmUseCase
 import davi.android.alarmapp.domain.usecase.SaveAlarmUseCase
+import davi.android.alarmapp.domain.usecase.SnoozeAlarmUseCase
 import davi.android.alarmapp.domain.usecase.ToggleAlarmUseCase
 import davi.android.alarmapp.domain.usecase.UpdateAlarmUseCase
 import org.koin.dsl.module
@@ -19,4 +20,5 @@ val useCaseModule = module {
     factory { ToggleAlarmUseCase(get(), get()) }
     factory { RescheduleAlarmsUseCase(get(), get()) }
     factory { RescheduleRepeatingAlarmUseCase(get(), get()) }
+    factory { SnoozeAlarmUseCase(get(), get()) }
 }

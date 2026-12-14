@@ -11,10 +11,12 @@ import java.util.concurrent.TimeUnit
 
 object WorkerFunctions {
 
-    fun startAlarmWorker(context: Context, action: String) {
+    fun startAlarmWorker(context: Context, action: String, alarmId: Long, snoozeCount: Int) {
 
         val inputData = workDataOf(
             "action" to action,
+            Constants.ALARM_ID_EXTRA to alarmId,
+            Constants.EXTRA_SNOOZE_COUNT to snoozeCount,
         )
 
         val dataUploadDataWorker: OneTimeWorkRequest =

@@ -25,7 +25,8 @@ class AlarmReceiver : BroadcastReceiver(), KoinComponent {
     @RequiresPermission(Manifest.permission.VIBRATE)
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Constants.NOTIFICATION_INTENT_ACTION_START_ALARM) {
-            rescheduleNextWeek(intent.getLongExtra(Constants.ALARM_ID_EXTRA, -1))
+            val alarmId = intent.getLongExtra(Constants.ALARM_ID_EXTRA, -1)
+            rescheduleNextWeek(alarmId)
             val hour = intent.getIntExtra(Constants.EXTRA_ALARM_TIME_HOUR, -1)
             val minute = intent.getIntExtra(Constants.EXTRA_ALARM_TIME_MINUTE, -1)
             val isSoundEnabled = intent.getBooleanExtra(Constants.EXTRA_ALARM_SOUND_ENABLED, true) // Default to true if not found
@@ -47,7 +48,7 @@ class AlarmReceiver : BroadcastReceiver(), KoinComponent {
             if (isVibrationEnabled)
                 managerVibrationAndSound.vibrateDevice()
 
-            sendNotification(context, "Alarm : $formattedTime")
+            sendNotification(context, "Alarm : $formattedTime", alarmId, intent.getIntExtra(Constants.EXTRA_SNOOZE_COUNT, 0))
 
         } else if (intent.action == Constants.NOTIFICATION_INTENT_ACTION_STOP_ALARM) {
             val alarmId = intent.getIntExtra(Constants.EXTRA_ALARM_ID, -1) // Get ID if needed
@@ -76,10 +77,10 @@ class AlarmReceiver : BroadcastReceiver(), KoinComponent {
         }
     }
 
-    private fun sendNotification(context: Context, body: String) {
+    private fun sendNotification(context: Context, body: String, alarmId: Long, snoozeCount: Int) {
         val managerAlarmNotification = ManagerAlarmNotification(context)
-        val notification = managerAlarmNotification.getNotificationBuilder(body).build()
-        managerAlarmNotification.getManager().notify(managerVibrationAndSound.getID(), notification)
+        val notification = managerAlarmNotification.getNotificationBuilder(body, alarmId, snoozeCount).build()
+        managerAlarmNotification.getManager().notify(alarmId.toInt(), notification)
     }
 }
 

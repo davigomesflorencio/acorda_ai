@@ -82,4 +82,25 @@ class AlarmSchedulerTest {
 
         assertEquals(1, scheduledTimes().size)
     }
+
+    @Test
+    fun `snooze agenda para 5 minutos depois sem afetar os outros disparos`() {
+        scheduler.schedule(oneTimeAlarm.copy(repeatDays = "MON,THU"))
+        val before = System.currentTimeMillis()
+
+        scheduler.snooze(oneTimeAlarm, 1)
+
+        val delays = scheduledTimes().map { it.timeInMillis - before }
+        assertEquals(3, delays.size)
+        assertTrue(delays.any { it in 300_000L..310_000L })
+    }
+
+    @Test
+    fun `cancel remove a soneca pendente`() {
+        scheduler.snooze(oneTimeAlarm, 1)
+
+        scheduler.cancel(oneTimeAlarm)
+
+        assertEquals(0, scheduledTimes().size)
+    }
 }

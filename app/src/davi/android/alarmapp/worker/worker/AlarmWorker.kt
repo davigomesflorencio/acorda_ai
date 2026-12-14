@@ -1,26 +1,23 @@
 package davi.android.alarmapp.worker.worker
 
 import android.Manifest
-import android.app.AlarmManager
-import android.app.PendingIntent
+import android.app.NotificationManager
 import android.content.Context
-import android.content.Intent
 import androidx.annotation.RequiresPermission
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import davi.android.alarmapp.core.Constants
+import davi.android.alarmapp.domain.usecase.SnoozeAlarmUseCase
 import davi.android.alarmapp.domain.vibration.ManagerVibrationAndSound
-import davi.android.alarmapp.receivers.AlarmReceiver
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import java.util.Calendar
 
 class AlarmWorker(
     context: Context, workerParams: WorkerParameters
 ) : CoroutineWorker(context, workerParams), KoinComponent {
 
     private val managerVibrationAndSound: ManagerVibrationAndSound by inject()
-    private val notificationId = System.currentTimeMillis().toInt()
+    private val snoozeAlarmUseCase: SnoozeAlarmUseCase by inject()
 
     @RequiresPermission(Manifest.permission.VIBRATE)
     override suspend fun doWork(): Result {
@@ -39,17 +36,14 @@ class AlarmWorker(
     }
 
     @RequiresPermission(Manifest.permission.VIBRATE)
-    private fun snoozeAlarm() {
+    private suspend fun snoozeAlarm() {
         managerVibrationAndSound.stopRingTone()
         managerVibrationAndSound.cancelVibrate()
 
-        val alarmManager = applicationContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val intent = Intent(applicationContext, AlarmReceiver::class.java)
-        val pendingIntent = PendingIntent.getBroadcast(applicationContext, notificationId, intent, PendingIntent.FLAG_MUTABLE)
-        alarmManager.setExact(
-            AlarmManager.RTC_WAKEUP,
-            Calendar.getInstance().timeInMillis + 5 * 60000,
-            pendingIntent
-        )
+        val alarmId = inputData.getLong(Constants.ALARM_ID_EXTRA, -1)
+        val notificationManager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.cancel(alarmId.toInt())
+
+        snoozeAlarmUseCase(alarmId, inputData.getInt(Constants.EXTRA_SNOOZE_COUNT, 0))
     }
 }

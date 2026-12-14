@@ -10,7 +10,6 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.annotation.RequiresPermission
 import androidx.core.net.toUri
-import java.util.Date
 
 class ManagerVibrationAndSound(val context: Context) {
 
@@ -51,9 +50,5 @@ class ManagerVibrationAndSound(val context: Context) {
 
     fun cancelVibrate() {
         vibrator?.cancel()
-    }
-
-    fun getID(): Int {
-        return (Date().time / 1000L % Int.MAX_VALUE).toInt()
     }
 }
