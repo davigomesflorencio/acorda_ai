@@ -8,14 +8,12 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.graphics.Color
 import androidx.core.app.NotificationCompat
-import davi.android.alarmapp.MainActivity
+import davi.android.alarmapp.AlarmActivity
 import davi.android.alarmapp.R
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.receivers.WorkerTriggerReceiver
 
 class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
-    private val notificationId = System.currentTimeMillis().toInt()
-
     private var manager: NotificationManager? = null
 
     init {
@@ -38,22 +36,18 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
         return manager as NotificationManager
     }
 
-    fun getNotificationBuilder(messageBody: String, alarmId: Long, snoozeCount: Int): NotificationCompat.Builder {
-        val intent = Intent(this, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        intent.action = Constants.ACTION_STOP_ALARM
+    fun getNotificationBuilder(messageBody: String, alarmId: Long, snoozeCount: Int, alarmIntent: Intent): NotificationCompat.Builder {
         val pendingIntent = PendingIntent.getActivity(
             this,
-            notificationId, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            alarmId.toInt(), AlarmActivity.intent(this, alarmIntent), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         val builder = NotificationCompat.Builder(applicationContext, Constants.CHANNEL_ID)
             .setContentText(messageBody)
             .setSmallIcon(R.drawable.ic_alarm_fill)
             .setColor(Color.WHITE)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setContentIntent(pendingIntent)
-            .setAutoCancel(true)
             .setOngoing(true)
             // Since Android 14 ongoing notifications can be dismissed, which must also stop the alarm
             .setDeleteIntent(stopAlarmTone(this))

@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.content.ContextWrapper
 import android.content.Intent
 import android.os.Looper
+import davi.android.alarmapp.AlarmActivity
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.vibration.ManagerVibrationAndSound
 import davi.android.alarmapp.spyApplication
@@ -101,6 +102,26 @@ class AlarmServiceTest {
 
         start(startIntent(snoozeCount = 3))
         assertEquals(listOf("Stop"), notification().actions.map { it.title })
+    }
+
+    @Test
+    fun `abre a tela do alarme e a notificacao tambem leva a ela`() {
+        val service = start(startIntent(label = "Trabalho")).get()
+        assertEquals(AlarmActivity::class.java.name, shadowOf(service).nextStartedActivity?.component?.className)
+
+        val screen = shadowOf(notification().contentIntent).savedIntent
+        assertEquals(AlarmActivity::class.java.name, screen.component?.className)
+        assertEquals("Trabalho", screen.getStringExtra(Constants.EXTRA_ALARM_LABEL))
+        assertEquals(7L, screen.getLongExtra(Constants.ALARM_ID_EXTRA, -1))
+    }
+
+    @Test
+    fun `isRinging acompanha o servico`() {
+        val service = start(startIntent())
+        assertTrue(AlarmService.isRinging.value)
+
+        service.destroy()
+        assertFalse(AlarmService.isRinging.value)
     }
 
     @Test
