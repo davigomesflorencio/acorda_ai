@@ -18,13 +18,19 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Set up JDK
-        uses: actions/setup-java@v4
+      # The Kotlin Toolchain provisions its own JDK, so no setup-java is needed.
+      - name: Restore Kotlin Toolchain caches
+        id: cache
+        uses: actions/cache/restore@v4
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          path: |
+            ~/.kotlin-ci/bootstrap
+            ~/.kotlin-ci/shared
+          key: kotlin-toolchain-${{ runner.os }}-${{ hashFiles('kotlin', 'project.yaml', 'libs.versions.toml', 'app/module.yaml') }}
+          restore-keys: |
+            kotlin-toolchain-${{ runner.os }}-
 
       - name: Restore keystore
         run: |
@@ -36,20 +42,39 @@ jobs:
           keyPassword=$SIGNING_KEY_PASSWORD
           EOF
 
-      - name: Build signed APK
+      # Maven Central rate-limits CI runners (HTTP 429), so retry with backoff.
+      - name: Test and build signed APK
         env:
           KOTLIN_CLI_NO_WELCOME_BANNER: "1"
         run: |
           chmod +x kotlin
-          ./kotlin test
-          ./kotlin build -m app -v release
+          export KOTLIN_CLI_BOOTSTRAP_CACHE_DIR="$HOME/.kotlin-ci/bootstrap"
+          retry() {
+            for attempt in 1 2 3; do
+              "$@" && return 0
+              echo "Attempt $attempt failed: $*"
+              sleep $((attempt * 30))
+            done
+            return 1
+          }
+          retry ./kotlin --shared-cache-dir="$HOME/.kotlin-ci/shared" test
+          retry ./kotlin --shared-cache-dir="$HOME/.kotlin-ci/shared" build -m app -v release
+
+      - name: Save Kotlin Toolchain caches
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.kotlin-ci/bootstrap
+            ~/.kotlin-ci/shared
+          key: kotlin-toolchain-${{ runner.os }}-${{ hashFiles('kotlin', 'project.yaml', 'libs.versions.toml', 'app/module.yaml') }}
 
       - name: Get release version from tag
         id: get_version
         run: echo "RELEASE_VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
 
       - name: Upload APK to GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref }}
           name: Release v${{ env.RELEASE_VERSION }}
