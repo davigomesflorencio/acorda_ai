@@ -1,8 +1,10 @@
 package davi.android.alarmapp.domain.vibration
 
 import android.app.Application
+import android.media.AudioAttributes
 import android.media.Ringtone
 import android.media.RingtoneManager
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import davi.android.alarmapp.core.Constants
@@ -11,6 +13,7 @@ import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import io.mockk.verify
+import io.mockk.verifyOrder
 import org.junit.After
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -74,6 +77,19 @@ class ManagerVibrationAndSoundTest {
     }
 
     @Test
+    fun `playRingTone toca como alarme`() {
+        val ringtone = mockk<Ringtone>(relaxed = true)
+        manager.taskRingtone = ringtone
+
+        manager.playRingTone()
+
+        verifyOrder {
+            ringtone.audioAttributes = match { it.usage == AudioAttributes.USAGE_ALARM }
+            ringtone.play()
+        }
+    }
+
+    @Test
     fun `stopRingTone so para o toque que esta tocando`() {
         val ringtone = mockk<Ringtone>(relaxed = true)
         manager.taskRingtone = ringtone
@@ -94,10 +110,12 @@ class ManagerVibrationAndSoundTest {
 
         every { vibrator.hasVibrator() } returns false
         manager.vibrateDevice()
-        verify(exactly = 0) { vibrator.vibrate(any<VibrationEffect>()) }
+        verify(exactly = 0) { vibrator.vibrate(any<VibrationEffect>(), any<VibrationAttributes>()) }
 
         every { vibrator.hasVibrator() } returns true
         manager.vibrateDevice()
-        verify(exactly = 1) { vibrator.vibrate(any<VibrationEffect>()) }
+        verify(exactly = 1) {
+            vibrator.vibrate(any<VibrationEffect>(), match<VibrationAttributes> { it.usage == VibrationAttributes.USAGE_ALARM })
+        }
     }
 }

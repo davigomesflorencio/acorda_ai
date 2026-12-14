@@ -3,7 +3,6 @@ package davi.android.alarmapp.core
 object Constants {
     const val TAG_ALARM_WORKER = "TAG_ALARM_WORKER"
     const val NOTIFICATION_INTENT_ACTION_START_ALARM = "xing.dev.alarm.start"
-    const val NOTIFICATION_INTENT_ACTION_STOP_ALARM = "xing.dev.alarm.stop"
     const val NOTIFICATION_ID = 0
     const val CHANNEL_ID = "alarm_chat_channel"
     const val ACTION_STOP_ALARM = "ACTION_STOP_ALARM"
@@ -20,6 +19,7 @@ object Constants {
 
     const val SNOOZE_MINUTES = 5
     const val MAX_SNOOZES = 3
+    const val RING_TIMEOUT_MILLIS = 10 * 60 * 1000L
 
     // Value saved when the user picks "silent": the picker returns a null Uri
     const val SILENT_RINGTONE = "null"

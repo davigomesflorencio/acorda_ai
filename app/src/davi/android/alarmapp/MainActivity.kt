@@ -20,16 +20,15 @@ import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.Text
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.FragmentActivity
-import davi.android.alarmapp.domain.vibration.ManagerVibrationAndSound
 import davi.android.alarmapp.presentation.navigation.AlarmAppNavigation
 import davi.android.alarmapp.presentation.theme.AlarmAppTheme
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
 import davi.android.alarmapp.presentation.viewmodel.AlarmsViewModel
+import davi.android.alarmapp.service.AlarmService
 import org.koin.android.ext.android.inject
 
 class MainActivity : FragmentActivity() {
 
-    private val managerVibrationAndSound: ManagerVibrationAndSound by inject()
     private val addAlarmViewModel: AddAlarmViewModel by inject()
     private val alarmsViewModel: AlarmsViewModel by inject()
 
@@ -86,8 +85,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onStart() {
         super.onStart()
-        managerVibrationAndSound.stopRingTone()
-        managerVibrationAndSound.cancelVibrate()
+        stopService(Intent(this, AlarmService::class.java))
     }
 
     private fun checkAndRequestExactAlarmPermission() {
