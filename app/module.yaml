@@ -6,7 +6,7 @@ dependencies:
   - $libs.ui
   - $libs.ui.graphics
   - $libs.ui.tooling.preview
-  - $libs.androidx.material.icons.core
+  - $libs.phosphor.icon
   - $libs.androidx.navigation3.ui
   - $libs.androidx.navigation3.runtime
   - $libs.androidx.lifecycle.viewmodel.navigation3

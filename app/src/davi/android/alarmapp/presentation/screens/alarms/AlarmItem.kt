@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +19,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Icon
+import com.adamglin.PhosphorIcons
+import com.adamglin.phosphoricons.Regular
+import com.adamglin.phosphoricons.regular.Trash
 import androidx.wear.compose.material3.SplitSwitchButton
 import androidx.wear.compose.material3.SplitSwitchButtonColors
 import androidx.wear.compose.material3.SwipeToReveal
@@ -51,7 +52,7 @@ fun AlarmItem(
                 onClick = { alarmsViewModel.deleteAlarm(alarm) },
                 icon = {
                     Icon(
-                        Icons.Outlined.Delete,
+                        PhosphorIcons.Regular.Trash,
                         contentDescription = stringResource(R.string.exclude)
                     )
                 },
