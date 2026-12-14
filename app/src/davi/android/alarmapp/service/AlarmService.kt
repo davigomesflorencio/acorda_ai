@@ -7,12 +7,15 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import androidx.annotation.RequiresPermission
-import davi.android.alarmapp.R
+import davi.android.alarmapp.AlarmActivity
 import davi.android.alarmapp.core.Constants
+import davi.android.alarmapp.core.alarmLabel
+import davi.android.alarmapp.core.alarmTime
 import davi.android.alarmapp.domain.notification.ManagerAlarmNotification
 import davi.android.alarmapp.domain.vibration.ManagerVibrationAndSound
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.koin.android.ext.android.inject
-import java.util.Locale
 
 // Rings while it is running: Android 17 mutes background sound outside a foreground service
 class AlarmService : Service() {
@@ -27,8 +30,14 @@ class AlarmService : Service() {
         val snoozeCount = intent.getIntExtra(Constants.EXTRA_SNOOZE_COUNT, 0)
         startForeground(
             alarmId.toInt(),
-            ManagerAlarmNotification(this).getNotificationBuilder(notificationText(intent), alarmId, snoozeCount).build()
+            ManagerAlarmNotification(this).getNotificationBuilder(
+                "${intent.alarmLabel(this)} : ${intent.alarmTime(this)}", alarmId, snoozeCount, intent
+            ).build()
         )
+        ringing.value = true
+        // The system ignores this when the app is not on screen, and Wear OS has no full-screen notifications:
+        // in that case the screen opens from the notification
+        startActivity(AlarmActivity.intent(this, intent))
 
         // Another alarm may still be ringing
         silence()
@@ -47,6 +56,7 @@ class AlarmService : Service() {
     @RequiresPermission(Manifest.permission.VIBRATE)
     override fun onDestroy() {
         silence()
+        ringing.value = false
         super.onDestroy()
     }
 
@@ -56,15 +66,8 @@ class AlarmService : Service() {
         managerVibrationAndSound.cancelVibrate()
     }
 
-    private fun notificationText(intent: Intent): String {
-        val hour = intent.getIntExtra(Constants.EXTRA_ALARM_TIME_HOUR, -1)
-        val minute = intent.getIntExtra(Constants.EXTRA_ALARM_TIME_MINUTE, -1)
-        val label = intent.getStringExtra(Constants.EXTRA_ALARM_LABEL)?.ifBlank { null } ?: getString(R.string.alarm)
-        val time = if (hour != -1 && minute != -1) {
-            String.format(Locale.getDefault(), "%02d:%02d", hour, minute)
-        } else {
-            getString(R.string.alarm)
-        }
-        return "$label : $time"
+    companion object {
+        private val ringing = MutableStateFlow(false)
+        val isRinging = ringing.asStateFlow()
     }
 }
