@@ -8,19 +8,16 @@ import android.provider.Settings
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.wear.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
+import androidx.wear.compose.material3.AlertDialog
+import androidx.wear.compose.material3.AlertDialogDefaults
+import androidx.wear.compose.material3.AppScaffold
+import androidx.wear.compose.material3.Text
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.FragmentActivity
 import davi.android.alarmapp.domain.vibration.ManagerVibrationAndSound
@@ -56,40 +53,32 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             AlarmAppTheme {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Green),
-                ) {
+                // timeText is empty to keep the screens as they were before AppScaffold was added.
+                AppScaffold(timeText = {}) {
                     AlarmAppNavigation(addAlarmViewModel, alarmsViewModel)
 
-                    if (showPermissionRationaleDialog) {
-                        AlertDialog(
-                            onDismissRequest = {
-                                showPermissionRationaleDialog = false
-                            },
-                            title = { Text(stringResource(R.string.permission_alarm_exact_necessary)) },
-                            text = { Text(stringResource(R.string.text_dialog_permission_alarm_exact)) },
-                            confirmButton = {
-                                TextButton(onClick = {
+                    AlertDialog(
+                        visible = showPermissionRationaleDialog,
+                        onDismissRequest = { showPermissionRationaleDialog = false },
+                        title = { Text(stringResource(R.string.permission_alarm_exact_necessary)) },
+                        text = { Text(stringResource(R.string.text_dialog_permission_alarm_exact)) },
+                        confirmButton = {
+                            AlertDialogDefaults.ConfirmButton(
+                                onClick = {
                                     showPermissionRationaleDialog = false
                                     val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
                                         data = ("package:$packageName").toUri()
                                     }
                                     requestExactAlarmPermissionLauncher.launch(intent)
-                                }) {
-                                    Text(stringResource(R.string.go_settings))
                                 }
-                            },
-                            dismissButton = {
-                                TextButton(onClick = {
-                                    showPermissionRationaleDialog = false
-                                }) {
-                                    Text(stringResource(R.string.cancel))
-                                }
-                            }
-                        )
-                    }
+                            )
+                        },
+                        dismissButton = {
+                            AlertDialogDefaults.DismissButton(
+                                onClick = { showPermissionRationaleDialog = false }
+                            )
+                        }
+                    )
                 }
             }
         }

@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.material.Scaffold
 import androidx.wear.tooling.preview.devices.WearDevices.SMALL_ROUND
 import davi.android.alarmapp.R
 import davi.android.alarmapp.presentation.navigation.RouteAlarms
@@ -30,20 +29,18 @@ fun SplashScreen(backStack: SnapshotStateList<Any>) {
         backStack.add(RouteAlarms)
     }
 
-    Scaffold(
-        Modifier.background(color = Color.Black),
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = Color.Black),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Image(
-                painterResource(R.drawable.ic_logo),
-                contentDescription = "",
-                modifier = Modifier.size(48.dp)
-            )
-        }
+        Image(
+            painterResource(R.drawable.ic_logo),
+            contentDescription = "",
+            modifier = Modifier.size(48.dp)
+        )
     }
 }
 

@@ -13,9 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.Card
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,8 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
-import androidx.wear.compose.material.Chip
-import androidx.wear.compose.material.ChipDefaults
+import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.EdgeButtonSize
@@ -142,8 +139,11 @@ fun EditDetailsAlarm(
                 )
             }
             item {
-                Card(modifier = Modifier.fillMaxSize()) {
-                    Chip(
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Button(
                         onClick = {
                             backStack.add(AlarmDaysWeekScreen)
                         },
@@ -199,14 +199,13 @@ fun EditDetailsAlarm(
                             }
 
                         },
-                        colors = ChipDefaults.chipColors(
-                            backgroundColor = MaterialTheme.colorScheme.secondary
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(8.dp)
                     )
-                    HorizontalDivider()
                     SplitSwitchButton(
                         label = {
                             Text(
@@ -227,8 +226,7 @@ fun EditDetailsAlarm(
                             .fillMaxWidth()
                             .padding(8.dp)
                     )
-                    HorizontalDivider()
-                    Chip(
+                    Button(
                         onClick = {
                             backStack.add(RouteRingtone)
                         },
@@ -246,14 +244,13 @@ fun EditDetailsAlarm(
                                 style = MaterialTheme.typography.labelSmall
                             )
                         },
-                        colors = ChipDefaults.chipColors(
-                            backgroundColor = MaterialTheme.colorScheme.secondary
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(8.dp)
                     )
-                    HorizontalDivider()
                     SplitSwitchButton(
                         label = {
                             Text(
@@ -274,7 +271,6 @@ fun EditDetailsAlarm(
                             .fillMaxWidth()
                             .padding(8.dp)
                     )
-                    HorizontalDivider()
                     SplitSwitchButton(
                         label = {
                             Text(

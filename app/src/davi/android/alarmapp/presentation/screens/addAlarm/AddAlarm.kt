@@ -1,6 +1,6 @@
 package davi.android.alarmapp.presentation.screens.addAlarm
 
-import androidx.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

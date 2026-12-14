@@ -1,19 +1,14 @@
 package davi.android.alarmapp.presentation.theme
 
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.Shapes
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.dp
+import androidx.wear.compose.material3.ColorScheme
+import androidx.wear.compose.material3.MaterialTheme
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AlarmAppTheme(
     content: @Composable () -> Unit
 ) {
-    val colorScheme = lightColorScheme(
+    val colorScheme = ColorScheme(
         primary = primaryDark,
         onPrimary = onPrimaryDark,
         primaryContainer = primaryContainerDark,
@@ -32,32 +27,18 @@ fun AlarmAppTheme(
         onErrorContainer = onErrorContainerDark,
         background = backgroundDark,
         onBackground = onBackgroundDark,
-        surface = surfaceDark,
         onSurface = onSurfaceDark,
-        surfaceVariant = surfaceVariantDark,
         onSurfaceVariant = onSurfaceVariantDark,
         outline = outlineDark,
         outlineVariant = outlineVariantDark,
-        scrim = scrimDark,
-        inverseSurface = inverseSurfaceDark,
-        inverseOnSurface = inverseOnSurfaceDark,
-        inversePrimary = inversePrimaryDark,
-        surfaceDim = surfaceDimDark,
-        surfaceBright = surfaceBrightDark,
-        surfaceContainerLowest = surfaceContainerLowestDark,
         surfaceContainerLow = surfaceContainerLowDark,
         surfaceContainer = surfaceContainerDark,
         surfaceContainerHigh = surfaceContainerHighDark,
-        surfaceContainerHighest = surfaceContainerHighestDark,
     )
 
-    val shapes = Shapes(largeIncreased = RoundedCornerShape(36.0.dp))
-
-    MaterialExpressiveTheme(
+    MaterialTheme(
         colorScheme = colorScheme,
-        shapes = shapes,
-        typography = TypographyAcordai
-    ) {
-        content()
-    }
+        typography = TypographyAcordai,
+        content = content
+    )
 }
