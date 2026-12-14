@@ -23,4 +23,14 @@ object Constants {
 
     // Value saved when the user picks "silent": the picker returns a null Uri
     const val SILENT_RINGTONE = "null"
+
+    // Keys saved in Alarm.repeatDays: changing or translating them breaks saved alarms
+    const val DAY_MON = "MON"
+    const val DAY_TUE = "TUE"
+    const val DAY_WED = "WED"
+    const val DAY_THU = "THU"
+    const val DAY_FRI = "FRI"
+    const val DAY_SAT = "SAT"
+    const val DAY_SUN = "SUN"
+    val WEEK_DAYS = listOf(DAY_MON, DAY_TUE, DAY_WED, DAY_THU, DAY_FRI, DAY_SAT, DAY_SUN)
 }

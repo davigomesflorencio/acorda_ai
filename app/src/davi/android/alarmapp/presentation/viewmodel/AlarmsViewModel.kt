@@ -1,11 +1,10 @@
 package davi.android.alarmapp.presentation.viewmodel
 
 import android.app.Application
-import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import davi.android.alarmapp.R
+import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.model.Alarm
 import davi.android.alarmapp.domain.usecase.DeleteAlarmUseCase
 import davi.android.alarmapp.domain.usecase.GetAlarmsUseCase
@@ -21,19 +20,9 @@ class AlarmsViewModel(
     private val deleteAlarmUseCase: DeleteAlarmUseCase,
 ) : AndroidViewModel(application) {
 
-    private val appContext: Context = getApplication<Application>().applicationContext
-
     var alarms = mutableStateOf<List<Alarm>>(emptyList())
 
-    val listDays = arrayListOf(
-        appContext.getString(R.string.mon),
-        appContext.getString(R.string.tue),
-        appContext.getString(R.string.wed),
-        appContext.getString(R.string.thu),
-        appContext.getString(R.string.fri),
-        appContext.getString(R.string.sat),
-        appContext.getString(R.string.sun),
-    )
+    val listDays = Constants.WEEK_DAYS
 
     init {
         viewModelScope.launch {

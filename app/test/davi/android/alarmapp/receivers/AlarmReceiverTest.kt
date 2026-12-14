@@ -8,6 +8,7 @@ import android.content.Intent
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.usecase.RescheduleRepeatingAlarmUseCase
 import davi.android.alarmapp.domain.vibration.ManagerVibrationAndSound
+import davi.android.alarmapp.spyApplication
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -22,7 +23,6 @@ import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.dsl.module
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [33], application = Application::class)
 class AlarmReceiverTest {
 
-    private val context = RuntimeEnvironment.getApplication()
+    private val context = spyApplication()
     private val sound = mockk<ManagerVibrationAndSound>(relaxed = true)
     private val rescheduleRepeatingAlarmUseCase = mockk<RescheduleRepeatingAlarmUseCase>(relaxed = true)
     private lateinit var receiver: AlarmReceiver

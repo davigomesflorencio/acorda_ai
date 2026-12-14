@@ -119,14 +119,15 @@ class AlarmScheduler(private val context: Context) {
         )
     }
 
+    // The Portuguese keys were saved by old versions
     fun dayOfWeekFor(element: String): Int = when (element) {
-        "MON", "SEG" -> Calendar.MONDAY
-        "TUE", "TER" -> Calendar.TUESDAY
-        "WED", "QUA" -> Calendar.WEDNESDAY
-        "THU", "QUI" -> Calendar.THURSDAY
-        "FRI", "SEX" -> Calendar.FRIDAY
-        "SAT", "SAB" -> Calendar.SATURDAY
-        "SUN", "DOM" -> Calendar.SUNDAY
+        Constants.DAY_MON, "SEG" -> Calendar.MONDAY
+        Constants.DAY_TUE, "TER" -> Calendar.TUESDAY
+        Constants.DAY_WED, "QUA" -> Calendar.WEDNESDAY
+        Constants.DAY_THU, "QUI" -> Calendar.THURSDAY
+        Constants.DAY_FRI, "SEX" -> Calendar.FRIDAY
+        Constants.DAY_SAT, "SAB" -> Calendar.SATURDAY
+        Constants.DAY_SUN, "DOM" -> Calendar.SUNDAY
         else -> -1
     }
 }

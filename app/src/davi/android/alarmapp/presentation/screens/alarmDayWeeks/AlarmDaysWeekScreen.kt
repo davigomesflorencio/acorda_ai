@@ -32,6 +32,7 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TextToggleButton
 import androidx.wear.compose.material3.TextToggleButtonDefaults
 import davi.android.alarmapp.R
+import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.presentation.navigation.RouteSplash
 import davi.android.alarmapp.presentation.theme.AlarmAppTheme
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
@@ -105,9 +106,9 @@ fun AlarmDaysWeekScreen(
                         onCheckedChange = {
                             dayDomingo = !dayDomingo
                             if (dayDomingo) {
-                                addAlarmViewModel.addToSelectedDays(sunString)
+                                addAlarmViewModel.addToSelectedDays(Constants.DAY_SUN)
                             } else {
-                                addAlarmViewModel.removeFromSelectedDays(sunString)
+                                addAlarmViewModel.removeFromSelectedDays(Constants.DAY_SUN)
                             }
                         },
                         colors = toggleBtColor
@@ -122,9 +123,9 @@ fun AlarmDaysWeekScreen(
                         onCheckedChange = {
                             daySegunda = !daySegunda
                             if (daySegunda) {
-                                addAlarmViewModel.addToSelectedDays(monString)
+                                addAlarmViewModel.addToSelectedDays(Constants.DAY_MON)
                             } else {
-                                addAlarmViewModel.removeFromSelectedDays(monString)
+                                addAlarmViewModel.removeFromSelectedDays(Constants.DAY_MON)
                             }
                         },
                         colors = toggleBtColor
@@ -143,9 +144,9 @@ fun AlarmDaysWeekScreen(
                         onCheckedChange = {
                             dayTerca = !dayTerca
                             if (dayTerca) {
-                                addAlarmViewModel.addToSelectedDays(tueString)
+                                addAlarmViewModel.addToSelectedDays(Constants.DAY_TUE)
                             } else {
-                                addAlarmViewModel.removeFromSelectedDays(tueString)
+                                addAlarmViewModel.removeFromSelectedDays(Constants.DAY_TUE)
                             }
                         },
                         colors = toggleBtColor
@@ -160,9 +161,9 @@ fun AlarmDaysWeekScreen(
                         onCheckedChange = {
                             dayQuarta = !dayQuarta
                             if (dayQuarta) {
-                                addAlarmViewModel.addToSelectedDays(wedString)
+                                addAlarmViewModel.addToSelectedDays(Constants.DAY_WED)
                             } else {
-                                addAlarmViewModel.removeFromSelectedDays(wedString)
+                                addAlarmViewModel.removeFromSelectedDays(Constants.DAY_WED)
                             }
                         },
                         colors = toggleBtColor
@@ -177,9 +178,9 @@ fun AlarmDaysWeekScreen(
                         onCheckedChange = {
                             dayQuinta = !dayQuinta
                             if (dayQuinta) {
-                                addAlarmViewModel.addToSelectedDays(thuString)
+                                addAlarmViewModel.addToSelectedDays(Constants.DAY_THU)
                             } else {
-                                addAlarmViewModel.removeFromSelectedDays(thuString)
+                                addAlarmViewModel.removeFromSelectedDays(Constants.DAY_THU)
                             }
                         },
                         colors = toggleBtColor
@@ -198,9 +199,9 @@ fun AlarmDaysWeekScreen(
                         onCheckedChange = {
                             daySexta = !daySexta
                             if (daySexta) {
-                                addAlarmViewModel.addToSelectedDays(friString)
+                                addAlarmViewModel.addToSelectedDays(Constants.DAY_FRI)
                             } else {
-                                addAlarmViewModel.removeFromSelectedDays(friString)
+                                addAlarmViewModel.removeFromSelectedDays(Constants.DAY_FRI)
                             }
                         },
                         colors = toggleBtColor
@@ -215,9 +216,9 @@ fun AlarmDaysWeekScreen(
                         onCheckedChange = {
                             daySabado = !daySabado
                             if (daySabado) {
-                                addAlarmViewModel.addToSelectedDays(satString)
+                                addAlarmViewModel.addToSelectedDays(Constants.DAY_SAT)
                             } else {
-                                addAlarmViewModel.removeFromSelectedDays(satString)
+                                addAlarmViewModel.removeFromSelectedDays(Constants.DAY_SAT)
                             }
                         },
                         colors = toggleBtColor

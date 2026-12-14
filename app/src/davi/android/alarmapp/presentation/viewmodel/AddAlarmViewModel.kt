@@ -41,15 +41,7 @@ class AddAlarmViewModel(
 
     val managerVibrationAndSound = ManagerVibrationAndSound(appContext)
 
-    val listDays = arrayListOf(
-        appContext.getString(R.string.mon),
-        appContext.getString(R.string.tue),
-        appContext.getString(R.string.wed),
-        appContext.getString(R.string.thu),
-        appContext.getString(R.string.fri),
-        appContext.getString(R.string.sat),
-        appContext.getString(R.string.sun),
-    )
+    val listDays = Constants.WEEK_DAYS
 
     var dayDomingo = mutableStateOf(false)
     var daySegunda = mutableStateOf(false)

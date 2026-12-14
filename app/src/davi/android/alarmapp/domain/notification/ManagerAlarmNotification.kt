@@ -23,8 +23,8 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
     }
 
     private fun createNotificationChannel() {
-        val name = "alarm_name"
-        val descriptionText = "Channel Message Alarm App Acordaí"
+        val name = getString(R.string.notification_channel_name)
+        val descriptionText = getString(R.string.notification_channel_description)
         val importance = NotificationManager.IMPORTANCE_HIGH
         val channel = NotificationChannel(Constants.CHANNEL_ID, name, importance).apply {
             description = descriptionText
@@ -57,12 +57,12 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
             .setOngoing(true)
             .addAction(
                 R.drawable.ic_baseline_stop_24,
-                "Stop",
+                getString(R.string.stop),
                 stopAlarmTone(this)
             )
 
         if (snoozeCount < Constants.MAX_SNOOZES)
-            builder.addAction(R.drawable.ic_baseline_snooze_24, "Snooze", snoozeAlarm(this, alarmId, snoozeCount))
+            builder.addAction(R.drawable.ic_baseline_snooze_24, getString(R.string.snooze), snoozeAlarm(this, alarmId, snoozeCount))
 
         return builder
     }

@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.annotation.RequiresPermission
+import davi.android.alarmapp.R
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.notification.ManagerAlarmNotification
 import davi.android.alarmapp.domain.usecase.RescheduleRepeatingAlarmUseCase
@@ -32,12 +33,12 @@ class AlarmReceiver : BroadcastReceiver(), KoinComponent {
             val isSoundEnabled = intent.getBooleanExtra(Constants.EXTRA_ALARM_SOUND_ENABLED, true) // Default to true if not found
             val isVibrationEnabled = intent.getBooleanExtra(Constants.EXTRA_ALARM_VIBRATION_ENABLED, true) // Default to true if not found
             val alarmRingtone = intent.getStringExtra(Constants.EXTRA_ALARM_RINGTONE_URI) ?: ""
-            val alarmLabel = intent.getStringExtra(Constants.EXTRA_ALARM_LABEL)?.ifBlank { null } ?: "Alarm"
+            val alarmLabel = intent.getStringExtra(Constants.EXTRA_ALARM_LABEL)?.ifBlank { null } ?: context.getString(R.string.alarm)
 
             val formattedTime = if (hour != -1 && minute != -1) {
                 String.format(Locale.getDefault(), "%02d:%02d", hour, minute)
             } else {
-                "Alarm"
+                context.getString(R.string.alarm)
             }
 
             managerVibrationAndSound.init()
