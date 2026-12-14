@@ -62,30 +62,17 @@
         \n\n9. Contact\ndavigomesflorencio@gmail.com
         \n\nThis policy is also available at davigomesflorencio.com.br/acordai/privacy-policy
     </string>
-    <string name="terms_of_use_title">Terms of Use: Acordaí!</string>
-    <string name="terms_of_use_content">These Terms of Use govern the use of the Wake Up! application ("the Application"). By accessing or using the Application, you agree to comply with and be bound by these Terms.\n\n
-        1. Use of the Application\n
-
-        The Application was developed to function as an alarm clock on Wear OS devices. You agree to use the Application only for lawful purposes and in accordance with these Terms.\n\n
-        2. Intellectual Property\n
-
-        All content, features, and functionality (including, but not limited to, all source code, text, graphics, logos, icons, images, and their selection and arrangement) are the property of Wake Up!, its licensors, or other providers of such material and are protected by copyright, trademark, patent, and other intellectual property laws.\n\n
-        3. Disclaimer of Warranties\n
-
-        The Application is provided "as is" and "as available," without warranties of any kind, express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, and non-infringement.\n
-
-        4. Limitation of Liability\n
-
-        Under no circumstances shall Wake Up!, its affiliates, its licensors, service providers, employees, agents, directors, and managers be liable for damages of any kind, under any legal theory, arising out of or in connection with your use, or inability to use, the Application.\n\n
-        5. Changes to the Terms of Use\n
-
-        We may revise and update these Terms of Use from time to time, at our sole discretion. All changes are effective immediately when we post them and apply to all access and use of the Application thereafter.\n\n
-        6. Applicable Law and Jurisdiction\n
-
-        These Terms of Use shall be governed by and construed in accordance with the laws of [Country/State where the developer is located], without giving effect to any principles of conflicts of law.\n\n
-        7. Contact\n
-
-        If you have any questions about these Terms of Use, please contact us by email: 📧 davigomesflorencio@gmail.com
+    <string name="terms_of_use_title">Terms of Use: Acordaí</string>
+    <string name="terms_of_use_content">
+        Last updated: December 14, 2026
+        \n\nThese Terms of Use govern the use of the Acordaí application (\"the Application\"). By accessing or using the Application, you agree to comply with and be bound by these Terms.
+        \n\n1. Use of the Application\nThe Application was developed to function as an alarm clock on Wear OS devices. You agree to use the Application only for lawful purposes and in accordance with these Terms.
+        \n\n2. Intellectual Property\nAll content, features, and functionality (including, but not limited to, all source code, text, graphics, logos, icons, images, and their selection and arrangement) are the property of Acordaí, its licensors, or other providers of such material and are protected by copyright, trademark, patent, and other intellectual property laws.
+        \n\n3. Disclaimer of Warranties\nThe Application is provided \"as is\" and \"as available,\" without warranties of any kind, express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, and non-infringement.
+        \n\n4. Limitation of Liability\nUnder no circumstances shall Acordaí, its affiliates, its licensors, service providers, employees, agents, directors, and managers be liable for damages of any kind, under any legal theory, arising out of or in connection with your use, or inability to use, the Application.
+        \n\n5. Changes to the Terms of Use\nWe may revise and update these Terms of Use from time to time, at our sole discretion. All changes are effective immediately when we post them and apply to all access and use of the Application thereafter.
+        \n\n6. Applicable Law and Jurisdiction\nThese Terms of Use shall be governed by and construed in accordance with the laws of Brazil, without giving effect to any principles of conflicts of law.
+        \n\n7. Contact\nIf you have any questions about these Terms of Use, please contact us by email: davigomesflorencio@gmail.com
     </string>
     <string name="github">github.com/davigomesflorencio</string>
     <string name="portfolio">davigomesflorencio.com.br</string>

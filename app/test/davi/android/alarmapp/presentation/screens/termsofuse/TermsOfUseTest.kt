@@ -44,7 +44,7 @@ class TermsOfUseTest {
             TermsOfUse()
         }
         composeTestRule
-            .onNodeWithText("Terms of Use: Acordaí!", substring = true)
+            .onNodeWithText("Terms of Use: Acordaí", substring = true)
             .assertIsDisplayed()
     }
 
@@ -54,7 +54,7 @@ class TermsOfUseTest {
             TermsOfUse()
         }
         composeTestRule
-            .onNode(hasText("Wake Up!", substring = true))
+            .onNode(hasText("laws of Brazil", substring = true))
             .assertExists()
     }
 }
