@@ -1,0 +1,42 @@
+# Publishes the signed files that the release workflow built; nothing is compiled here.
+default_platform(:android)
+
+platform :android do
+  # Wear OS has its own tracks on Google Play: the plain names ("internal", "production") are the phone ones
+  desc "Send the AAB to the Wear OS internal testing track"
+  lane :beta do |options|
+    send_to_play(aab: options.fetch(:aab), track: "wear:qa", status: "completed")
+  end
+
+  desc "Send the AAB to Wear OS production as a draft, to be published by hand on the Play Console"
+  lane :production do |options|
+    send_to_play(aab: options.fetch(:aab), track: "wear:production", status: "draft")
+  end
+
+  desc "Send the APK to Firebase App Distribution"
+  lane :firebase do |options|
+    groups = ENV["FIREBASE_GROUPS"].to_s # a variable that was never created arrives as an empty string
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_APP_ID"),
+      android_artifact_type: "APK",
+      android_artifact_path: options.fetch(:apk),
+      service_credentials_file: ENV.fetch("FIREBASE_JSON_KEY"),
+      groups: groups.empty? ? nil : groups,
+      release_notes: options.fetch(:notes)
+    )
+  end
+
+  private_lane :send_to_play do |options|
+    upload_to_play_store(
+      aab: options.fetch(:aab),
+      track: options.fetch(:track),
+      release_status: options.fetch(:status),
+      json_key: ENV.fetch("PLAY_JSON_KEY"),
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
