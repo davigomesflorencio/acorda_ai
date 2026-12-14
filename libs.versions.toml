@@ -1,7 +1,7 @@
 [versions]
+phosphorIcon = "1.0.0"
 kotlin = "2.2.0"
 kotlinxCoroutinesTest = "1.10.2"
-materialIconsCore = "1.7.8"
 mockk = "1.14.9"
 playServicesWearable = "19.0.0"
 composeBom = "2024.09.00"
@@ -21,7 +21,7 @@ work = "2.8.0"
 uiTextGoogleFonts = "1.10.4"
 
 [libraries]
-androidx-material-icons-core = { module = "androidx.compose.material:material-icons-core", version.ref = "materialIconsCore" }
+phosphor-icon = { module = "com.adamglin:phosphor-icon", version.ref = "phosphorIcon" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesTest" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }

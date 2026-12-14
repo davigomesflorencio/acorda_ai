@@ -10,13 +10,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Lock
 import androidx.wear.compose.material3.Icon
+import com.adamglin.PhosphorIcons
+import com.adamglin.phosphoricons.Fill
+import com.adamglin.phosphoricons.Regular
+import com.adamglin.phosphoricons.fill.Heart
+import com.adamglin.phosphoricons.regular.FileText
+import com.adamglin.phosphoricons.regular.GithubLogo
+import com.adamglin.phosphoricons.regular.Globe
+import com.adamglin.phosphoricons.regular.Info
+import com.adamglin.phosphoricons.regular.Package
+import com.adamglin.phosphoricons.regular.ShieldCheck
+import com.adamglin.phosphoricons.regular.Star
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,7 +90,7 @@ fun Settings(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        Icons.Default.Info,
+                        PhosphorIcons.Regular.Info,
                         contentDescription = "Config",
                         tint = MaterialTheme.colorScheme.secondary
                     )
@@ -103,7 +108,7 @@ fun Settings(
                         .fillMaxWidth(),
                 ) {
                     Icon(
-                        painterResource(R.drawable.ic_contract), // Assuming you have an ic_contract drawable
+                        PhosphorIcons.Regular.FileText,
                         contentDescription = "Icon terms of use",
                         tint = MaterialTheme.colorScheme.secondary
                     )
@@ -121,7 +126,7 @@ fun Settings(
                         .fillMaxWidth(),
                 ) {
                     Icon(
-                        Icons.Default.Lock,
+                        PhosphorIcons.Regular.ShieldCheck,
                         contentDescription = "Icon privacy policy",
                         tint = MaterialTheme.colorScheme.secondary
                     )
@@ -141,7 +146,7 @@ fun Settings(
                         .fillMaxWidth(),
                 ) {
                     Icon(
-                        Icons.Default.Settings,
+                        PhosphorIcons.Regular.Package,
                         contentDescription = "App version",
                         tint = MaterialTheme.colorScheme.secondary
                     )
@@ -176,7 +181,7 @@ fun Settings(
                     )
                 ) {
                     Icon(
-                        Icons.Default.Star,
+                        PhosphorIcons.Regular.Star,
                         contentDescription = "Rate app",
                         tint = MaterialTheme.colorScheme.secondary
                     )
@@ -196,7 +201,7 @@ fun Settings(
                     )
                 ) {
                     Icon(
-                        painterResource(R.drawable.ic_github), // Assuming you have an ic_github drawable
+                        PhosphorIcons.Regular.GithubLogo,
                         contentDescription = "Icon Github",
                         tint = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.size(ButtonDefaults.IconSize)
@@ -220,7 +225,7 @@ fun Settings(
                     )
                 ) {
                     Icon(
-                        painterResource(R.drawable.ic_web), // Assuming you have an ic_web drawable
+                        PhosphorIcons.Regular.Globe,
                         contentDescription = "Icon Portfolio",
                         tint = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.size(ButtonDefaults.IconSize)
@@ -239,7 +244,7 @@ fun Settings(
                     modifier = Modifier.padding(top = 15.dp)
                 ) {
                     Icon(
-                        Icons.Default.Favorite,
+                        PhosphorIcons.Fill.Heart,
                         contentDescription = "Dev Name",
                         tint = Color.Red,
                         modifier = Modifier.size(ButtonDefaults.SmallIconSize)

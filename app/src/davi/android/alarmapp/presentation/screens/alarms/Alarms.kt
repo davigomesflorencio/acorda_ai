@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.wear.compose.material3.Icon
+import com.adamglin.PhosphorIcons
+import com.adamglin.phosphoricons.Regular
+import com.adamglin.phosphoricons.regular.Gear
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -178,7 +181,7 @@ fun Alarms(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        painterResource(R.drawable.ic_settings),
+                        PhosphorIcons.Regular.Gear,
                         contentDescription = "Config",
                         tint = MaterialTheme.colorScheme.primaryContainer
                     )
