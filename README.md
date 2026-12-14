@@ -1,6 +1,5 @@
-<div>
-<img src="./screenshots/photo.jpeg" alt="drawing" style="width:auto;"/>
-
+<div align="center">
+<img src="./screenshots/banner.png" alt="Acordaí - Smart alarm for Wear OS" style="width:100%;"/>
 </div>
 
 # Acordaí - Smart Alarm for Wear OS
@@ -47,7 +46,8 @@ This project serves as a practical demonstration of **Material 3 Expressive** an
 - **Local Database**: Room (Persistent storage for alarms)
 - **Background Work**: WorkManager (Reliable alarm scheduling)
 - **Analytics**: Microsoft Clarity (Performance monitoring and user insights)
-- **CI/CD**: GitHub Actions (Automated APK releases)
+- **Build**: [Kotlin Toolchain](https://kotlin-toolchain.org/) (`./kotlin`, configured in `project.yaml` and `app/module.yaml`)
+- **CI/CD**: GitHub Actions (Automated signed APK releases)
 
 ## Preview (v1.5.0)
 
@@ -75,15 +75,73 @@ This project serves as a practical demonstration of **Material 3 Expressive** an
   <img src="screenshots/v1.5.0/12.png" width="230"/>
 </div>
 
+## Architecture
+
+Clean Architecture with MVVM. Dependencies point inward: `presentation` -> `domain` <- `data`.
+
+| Layer | Package | Contents |
+|-------|---------|----------|
+| Presentation | `presentation` | Compose screens, navigation, `AddAlarmViewModel`, `AlarmsViewModel` |
+| Domain | `domain` | Use cases (`Save`, `Update`, `Delete`, `Toggle`, `GetAlarms`, `GetAlarmById`), `AlarmRepository`, scheduler, notification, vibration and sound |
+| Data | `data` | Room database, `AlarmDao`, `AlarmRepositoryImpl` |
+| Android components | `receivers`, `worker` | `AlarmReceiver`, `WorkerTriggerReceiver`, `AlarmWorker` |
+
+Every use case and repository has unit tests.
+
+## Project Structure
+
+```
+project.yaml          # Modules of the build
+libs.versions.toml    # Version catalog ($libs.*)
+kotlin, kotlin.bat    # Kotlin Toolchain wrapper
+app/
+  module.yaml         # android/app: dependencies, Compose, KSP (Room), signing
+  src/                # Kotlin sources and AndroidManifest.xml
+  res/                # Android resources
+  test/               # Unit tests (JUnit + MockK + Robolectric)
+  schemas/            # Room schemas
+```
+
 ## Building the Project
+
+The project is built with the [Kotlin Toolchain](https://kotlin-toolchain.org/) (Alpha), not Gradle. The `./kotlin` wrapper downloads everything it needs, including the JDK and the Android SDK (you must accept the licenses).
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/davigomesflorencio/alarm_wear_app.git
+   git clone https://github.com/davigomesflorencio/acorda_ai.git
+   cd acorda_ai
    ```
-2. Open in **Android Studio** (Ladybug or newer recommended).
-3. Ensure you have the **Wear OS SDK** installed.
-4. Run the project on a Wear OS emulator or physical device.
+2. Start a Wear OS emulator or connect a watch.
+3. Build and run:
+   ```bash
+   ./kotlin run
+   ```
+
+| Command | What it does |
+|---------|--------------|
+| `./kotlin build` | Compiles the app and builds a debug APK |
+| `./kotlin test` | Runs the unit tests |
+| `./kotlin build -m app -v release` | Builds the release APK (signed when `app/keystore.properties` exists) |
+| `./kotlin package -m app` | Builds the release AAB |
+
+### Signing
+
+Create `app/keystore.properties` (git-ignored) to sign release builds:
+
+```properties
+storeFile=release.keystore
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+`./kotlin tool generate-keystore --properties-file app/keystore.properties` creates a new keystore from that file.
+
+### Known limitations
+
+- Debug and release builds share the same application id (no `.debug` suffix).
+- The Compose UI tests (`SplashScreenTest`, `TermsOfUseTest`, `PrivacyPolicyTest`) are `@Ignore`d: the Toolchain does not generate AAR `R` classes for unit tests, and it has no instrumented tests support.
+- Compose is pinned to 1.10.0 in `app/module.yaml` because newer versions need a `compileSdk` the Toolchain cannot express yet.
 
 ---
 
