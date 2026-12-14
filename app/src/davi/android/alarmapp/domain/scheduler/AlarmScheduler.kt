@@ -95,6 +95,8 @@ class AlarmScheduler(private val context: Context) {
             putExtra(Constants.EXTRA_ALARM_TIME_MINUTE, alarm.min)
             putExtra(Constants.EXTRA_ALARM_SOUND_ENABLED, alarm.soundActive)
             putExtra(Constants.EXTRA_ALARM_VIBRATION_ENABLED, alarm.vibration)
+            putExtra(Constants.EXTRA_ALARM_RINGTONE_URI, alarm.ringtone)
+            putExtra(Constants.EXTRA_ALARM_LABEL, alarm.name)
             putExtra(Constants.EXTRA_SNOOZE_COUNT, snoozeCount)
         }
         return PendingIntent.getBroadcast(

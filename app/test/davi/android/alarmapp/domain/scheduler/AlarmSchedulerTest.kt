@@ -3,6 +3,7 @@ package davi.android.alarmapp.domain.scheduler
 import android.app.AlarmManager
 import android.app.Application
 import android.content.Context
+import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.model.Alarm
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -102,5 +103,19 @@ class AlarmSchedulerTest {
         scheduler.cancel(oneTimeAlarm)
 
         assertEquals(0, scheduledTimes().size)
+    }
+
+    @Test
+    fun `schedule e snooze enviam o toque e o rotulo do alarme`() {
+        val alarm = oneTimeAlarm.copy(name = "Trabalho", ringtone = "content://media/alarm/1")
+        scheduler.schedule(alarm)
+        scheduler.snooze(alarm, 1)
+
+        val intents = shadowOf(alarmManager).scheduledAlarms.map { shadowOf(it.operation).savedIntent }
+        assertEquals(2, intents.size)
+        intents.forEach {
+            assertEquals("content://media/alarm/1", it.getStringExtra(Constants.EXTRA_ALARM_RINGTONE_URI))
+            assertEquals("Trabalho", it.getStringExtra(Constants.EXTRA_ALARM_LABEL))
+        }
     }
 }

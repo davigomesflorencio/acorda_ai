@@ -10,7 +10,6 @@ object Constants {
     const val ACTION_SNOOZE_ALARM = "ACTION_SNOOZE_ALARM"
     const val ALARM_ID_EXTRA = "alarm_id_extra"
 
-    const val EXTRA_ALARM_ID = "EXTRA_ALARM_ID"
     const val EXTRA_ALARM_TIME_HOUR = "EXTRA_ALARM_TIME_HOUR"
     const val EXTRA_ALARM_TIME_MINUTE = "EXTRA_ALARM_TIME_MINUTE"
     const val EXTRA_ALARM_SOUND_ENABLED = "EXTRA_ALARM_SOUND_ENABLED"
@@ -21,4 +20,7 @@ object Constants {
 
     const val SNOOZE_MINUTES = 5
     const val MAX_SNOOZES = 3
+
+    // Value saved when the user picks "silent": the picker returns a null Uri
+    const val SILENT_RINGTONE = "null"
 }
