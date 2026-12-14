@@ -48,6 +48,8 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
             .setColor(Color.WHITE)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setContentIntent(pendingIntent)
+            // Opens the alarm screen by itself on Galaxy Watch; the Wear OS emulator ignores it
+            .setFullScreenIntent(pendingIntent, true)
             .setOngoing(true)
             // Since Android 14 ongoing notifications can be dismissed, which must also stop the alarm
             .setDeleteIntent(stopAlarmTone(this))

@@ -19,6 +19,8 @@ object Constants {
 
     const val SNOOZE_MINUTES = 5
     const val MAX_SNOOZES = 3
+    const val WAKE_SCREEN_MILLIS = 10_000L
+    const val SCREEN_ON_DELAY_MILLIS = 1_000L
     const val RING_TIMEOUT_MILLIS = 10 * 60 * 1000L
 
     // Value saved when the user picks "silent": the picker returns a null Uri

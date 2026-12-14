@@ -35,8 +35,7 @@ class AlarmService : Service() {
             ).build()
         )
         ringing.value = true
-        // The system ignores this when the app is not on screen, and Wear OS has no full-screen notifications:
-        // in that case the screen opens from the notification
+        // For watches that ignore the notification's full-screen intent; only works while the app is on screen
         startActivity(AlarmActivity.intent(this, intent))
 
         // Another alarm may still be ringing
