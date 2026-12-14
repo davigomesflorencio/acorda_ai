@@ -38,7 +38,7 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
         return manager as NotificationManager
     }
 
-    fun getNotificationBuilder(messageBody: String): NotificationCompat.Builder {
+    fun getNotificationBuilder(messageBody: String, alarmId: Long, snoozeCount: Int): NotificationCompat.Builder {
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
@@ -48,7 +48,7 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
             notificationId, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        return NotificationCompat.Builder(applicationContext, Constants.CHANNEL_ID)
+        val builder = NotificationCompat.Builder(applicationContext, Constants.CHANNEL_ID)
             .setContentText(messageBody)
             .setSmallIcon(R.drawable.ic_alarm_fill)
             .setColor(Color.WHITE)
@@ -60,8 +60,11 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
                 "Stop",
                 stopAlarmTone(this)
             )
-            .addAction(R.drawable.ic_baseline_snooze_24, "Snooze", snoozeAlarm(this))
 
+        if (snoozeCount < Constants.MAX_SNOOZES)
+            builder.addAction(R.drawable.ic_baseline_snooze_24, "Snooze", snoozeAlarm(this, alarmId, snoozeCount))
+
+        return builder
     }
 
     private fun stopAlarmTone(context: Context): PendingIntent {
@@ -74,14 +77,16 @@ class ManagerAlarmNotification(base: Context) : ContextWrapper(base) {
 
     }
 
-    private fun snoozeAlarm(context: Context): PendingIntent {
+    private fun snoozeAlarm(context: Context, alarmId: Long, snoozeCount: Int): PendingIntent {
         val snoozeIntent = Intent(
             context,
             WorkerTriggerReceiver::class.java
         )
         snoozeIntent.action = Constants.ACTION_SNOOZE_ALARM
+        snoozeIntent.putExtra(Constants.ALARM_ID_EXTRA, alarmId)
+        snoozeIntent.putExtra(Constants.EXTRA_SNOOZE_COUNT, snoozeCount)
         return PendingIntent.getBroadcast(
-            context, notificationId, snoozeIntent,
+            context, alarmId.toInt(), snoozeIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
     }

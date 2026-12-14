@@ -56,6 +56,13 @@ class AlarmScheduler(private val context: Context) {
         }
     }
 
+    @SuppressLint("ScheduleExactAlarm")
+    fun snooze(alarm: Alarm, snoozeCount: Int) {
+        val calendar = Calendar.getInstance().apply { add(Calendar.MINUTE, Constants.SNOOZE_MINUTES) }
+        val pendingIntent = buildPendingIntent(alarm, snoozeRequestCode(alarm.dbId.toInt()), snoozeCount)
+        alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, calendar.timeInMillis, pendingIntent)
+    }
+
     fun cancel(alarm: Alarm) {
         val requestCode = alarm.dbId.toInt()
 
@@ -67,7 +74,7 @@ class AlarmScheduler(private val context: Context) {
 
     private fun cancelPendingIntents(requestCode: Int) {
         val repeatingRequestCodes = (Calendar.SUNDAY..Calendar.SATURDAY).map { repeatingRequestCode(requestCode, it) }
-        (repeatingRequestCodes + requestCode).forEach {
+        (repeatingRequestCodes + requestCode + snoozeRequestCode(requestCode)).forEach {
             val pendingIntent = buildCancelPendingIntent(it)
             alarmManager.cancel(pendingIntent)
             pendingIntent.cancel()
@@ -77,7 +84,10 @@ class AlarmScheduler(private val context: Context) {
     // Negative so it never collides with one-time alarms, which use the positive dbId
     private fun repeatingRequestCode(requestCode: Int, dayOfWeek: Int): Int = -(requestCode * 10 + dayOfWeek)
 
-    private fun buildPendingIntent(alarm: Alarm, requestCode: Int): PendingIntent {
+    // Slot 0 is free because Calendar days go from 1 to 7
+    private fun snoozeRequestCode(requestCode: Int): Int = repeatingRequestCode(requestCode, 0)
+
+    private fun buildPendingIntent(alarm: Alarm, requestCode: Int, snoozeCount: Int = 0): PendingIntent {
         val intent = Intent(context, AlarmReceiver::class.java).apply {
             action = Constants.NOTIFICATION_INTENT_ACTION_START_ALARM
             putExtra(Constants.ALARM_ID_EXTRA, alarm.dbId)
@@ -85,6 +95,7 @@ class AlarmScheduler(private val context: Context) {
             putExtra(Constants.EXTRA_ALARM_TIME_MINUTE, alarm.min)
             putExtra(Constants.EXTRA_ALARM_SOUND_ENABLED, alarm.soundActive)
             putExtra(Constants.EXTRA_ALARM_VIBRATION_ENABLED, alarm.vibration)
+            putExtra(Constants.EXTRA_SNOOZE_COUNT, snoozeCount)
         }
         return PendingIntent.getBroadcast(
             context,
