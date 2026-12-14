@@ -19,6 +19,8 @@ class AlarmScheduler(private val context: Context) {
     @SuppressLint("ScheduleExactAlarm")
     fun schedule(alarm: Alarm) {
         val requestCode = alarm.dbId.toInt()
+        // Days removed while editing must not keep ringing
+        cancelPendingIntents(requestCode)
 
         if (alarm.repeatDays.isEmpty()) {
             val calendar = Calendar.getInstance().apply {
@@ -48,8 +50,7 @@ class AlarmScheduler(private val context: Context) {
                         add(Calendar.WEEK_OF_YEAR, 1)
                     }
                 }
-                val repeatingRequestCode = requestCode + dayOfWeek
-                val pendingIntent = buildPendingIntent(alarm, repeatingRequestCode)
+                val pendingIntent = buildPendingIntent(alarm, repeatingRequestCode(requestCode, dayOfWeek))
                 alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, calendar.timeInMillis, pendingIntent)
             }
         }
@@ -58,24 +59,23 @@ class AlarmScheduler(private val context: Context) {
     fun cancel(alarm: Alarm) {
         val requestCode = alarm.dbId.toInt()
 
-        if (alarm.repeatDays.isEmpty()) {
-            val pendingIntent = buildCancelPendingIntent(requestCode)
-            alarmManager.cancel(pendingIntent)
-            pendingIntent.cancel()
-        } else {
-            alarm.repeatDays.split(",").filter { it.isNotBlank() }.forEach { dayString ->
-                val dayOfWeek = dayOfWeekFor(dayString)
-                if (dayOfWeek == -1) return@forEach
-                val repeatingRequestCode = requestCode + dayOfWeek
-                val pendingIntent = buildCancelPendingIntent(repeatingRequestCode)
-                alarmManager.cancel(pendingIntent)
-                pendingIntent.cancel()
-            }
-        }
+        cancelPendingIntents(requestCode)
 
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.cancel(requestCode)
     }
+
+    private fun cancelPendingIntents(requestCode: Int) {
+        val repeatingRequestCodes = (Calendar.SUNDAY..Calendar.SATURDAY).map { repeatingRequestCode(requestCode, it) }
+        (repeatingRequestCodes + requestCode).forEach {
+            val pendingIntent = buildCancelPendingIntent(it)
+            alarmManager.cancel(pendingIntent)
+            pendingIntent.cancel()
+        }
+    }
+
+    // Negative so it never collides with one-time alarms, which use the positive dbId
+    private fun repeatingRequestCode(requestCode: Int, dayOfWeek: Int): Int = -(requestCode * 10 + dayOfWeek)
 
     private fun buildPendingIntent(alarm: Alarm, requestCode: Int): PendingIntent {
         val intent = Intent(context, AlarmReceiver::class.java).apply {
@@ -107,13 +107,13 @@ class AlarmScheduler(private val context: Context) {
     }
 
     fun dayOfWeekFor(element: String): Int = when (element) {
-        "SEG" -> Calendar.MONDAY
-        "TER" -> Calendar.TUESDAY
-        "QUA" -> Calendar.WEDNESDAY
-        "QUI" -> Calendar.THURSDAY
-        "SEX" -> Calendar.FRIDAY
-        "SAB" -> Calendar.SATURDAY
-        "DOM" -> Calendar.SUNDAY
+        "MON", "SEG" -> Calendar.MONDAY
+        "TUE", "TER" -> Calendar.TUESDAY
+        "WED", "QUA" -> Calendar.WEDNESDAY
+        "THU", "QUI" -> Calendar.THURSDAY
+        "FRI", "SEX" -> Calendar.FRIDAY
+        "SAT", "SAB" -> Calendar.SATURDAY
+        "SUN", "DOM" -> Calendar.SUNDAY
         else -> -1
     }
 }
