@@ -49,31 +49,25 @@ This project serves as a practical demonstration of **Material 3 Expressive** an
 - **Build**: [Kotlin Toolchain](https://kotlin-toolchain.org/) (`./kotlin`, configured in `project.yaml` and `app/module.yaml`)
 - **CI/CD**: GitHub Actions (Automated signed APK releases)
 
-## Preview (v1.5.0)
+## Preview (v1.6.0)
 
-<div align="center">
-  <img src="screenshots/v1.5.0/1.png" width="230"/>
-  <img src="screenshots/v1.5.0/2.png" width="230"/>
-  <img src="screenshots/v1.5.0/3.png" width="230"/>
-</div>
-
-<div align="center">
-  <img src="screenshots/v1.5.0/4.png" width="230"/>
-  <img src="screenshots/v1.5.0/5.png" width="230"/>
-  <img src="screenshots/v1.5.0/6.png" width="230"/>
-</div>
-
-<div align="center">
-  <img src="screenshots/v1.5.0/7.png" width="230"/>
-  <img src="screenshots/v1.5.0/8.png" width="230"/>
-  <img src="screenshots/v1.5.0/9.png" width="230"/>
-</div>
-
-<div align="center">
-  <img src="screenshots/v1.5.0/10.png" width="230"/>
-  <img src="screenshots/v1.5.0/11.png" width="230"/>
-  <img src="screenshots/v1.5.0/12.png" width="230"/>
-</div>
+<table align="center">
+<tr>
+  <td align="center"><img src="screenshots/v1.6.0/01-ringing.png" width="230" alt="Alarm ringing"/><br/><sub>Alarm ringing</sub></td>
+  <td align="center"><img src="screenshots/v1.6.0/02-alarms.png" width="230" alt="Alarms"/><br/><sub>Alarms</sub></td>
+  <td align="center"><img src="screenshots/v1.6.0/03-home.png" width="230" alt="Home"/><br/><sub>Home</sub></td>
+</tr>
+<tr>
+  <td align="center"><img src="screenshots/v1.6.0/04-time.png" width="230" alt="Time"/><br/><sub>Time</sub></td>
+  <td align="center"><img src="screenshots/v1.6.0/05-customize.png" width="230" alt="Customize"/><br/><sub>Customize</sub></td>
+  <td align="center"><img src="screenshots/v1.6.0/06-days.png" width="230" alt="Repeat days"/><br/><sub>Repeat days</sub></td>
+</tr>
+<tr>
+  <td align="center"><img src="screenshots/v1.6.0/07-ringtone.png" width="230" alt="Ringtone"/><br/><sub>Ringtone</sub></td>
+  <td align="center"><img src="screenshots/v1.6.0/08-snooze.png" width="230" alt="Vibration and snooze"/><br/><sub>Vibration and snooze</sub></td>
+  <td align="center"><img src="screenshots/v1.6.0/09-settings.png" width="230" alt="Settings"/><br/><sub>Settings</sub></td>
+</tr>
+</table>
 
 ## Architecture
 
