@@ -118,4 +118,28 @@ class AlarmSchedulerTest {
             assertEquals("Trabalho", it.getStringExtra(Constants.EXTRA_ALARM_LABEL))
         }
     }
+
+    @Test
+    fun `schedule sem repeticao agenda uma vez nas proximas 24 horas`() {
+        // Uma hora atras cai amanha; uma hora a frente e o proximo horario
+        listOf(-1, 1).forEachIndexed { index, offset ->
+            val target = Calendar.getInstance().apply { add(Calendar.HOUR_OF_DAY, offset) }
+            scheduler.schedule(
+                oneTimeAlarm.copy(dbId = index + 1L, hour = target.get(Calendar.HOUR_OF_DAY), min = target.get(Calendar.MINUTE))
+            )
+        }
+
+        val now = Calendar.getInstance()
+        val tomorrow = Calendar.getInstance().apply { add(Calendar.DATE, 1) }
+        val times = scheduledTimes()
+        assertEquals(2, times.size)
+        times.forEach { assertTrue(it.after(now) && it.before(tomorrow)) }
+    }
+
+    @Test
+    fun `schedule ignora dia desconhecido e aceita os nomes em portugues`() {
+        scheduler.schedule(oneTimeAlarm.copy(repeatDays = "SEG,XYZ,"))
+
+        assertEquals(setOf(Calendar.MONDAY), scheduledDays())
+    }
 }
