@@ -70,8 +70,8 @@ class AddAlarmViewModel(
         addSound.value = false
 
         val calendar = java.util.Calendar.getInstance()
-        minute.intValue = calendar.get(java.util.Calendar.HOUR_OF_DAY)
-        hour.intValue = calendar.get(java.util.Calendar.MINUTE)
+        hour.intValue = calendar.get(java.util.Calendar.HOUR_OF_DAY)
+        minute.intValue = calendar.get(java.util.Calendar.MINUTE)
 
         managerVibrationAndSound.init()
 

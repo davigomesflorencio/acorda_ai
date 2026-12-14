@@ -3,11 +3,14 @@ package davi.android.alarmapp.domain.vibration
 import android.app.Application
 import android.media.Ringtone
 import android.media.RingtoneManager
+import android.os.VibrationEffect
+import android.os.Vibrator
 import davi.android.alarmapp.core.Constants
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
+import io.mockk.verify
 import org.junit.After
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -27,6 +30,8 @@ class ManagerVibrationAndSoundTest {
 
     @Before
     fun setUp() {
+        // Runs the static initializer first, otherwise MockK records it as a call
+        RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
         mockkStatic(RingtoneManager::class)
         manager = ManagerVibrationAndSound(RuntimeEnvironment.getApplication())
         manager.taskRingtone = defaultRingtone
@@ -66,5 +71,33 @@ class ManagerVibrationAndSoundTest {
         manager.setRingtone(Constants.SILENT_RINGTONE)
 
         assertNull(manager.taskRingtone)
+    }
+
+    @Test
+    fun `stopRingTone so para o toque que esta tocando`() {
+        val ringtone = mockk<Ringtone>(relaxed = true)
+        manager.taskRingtone = ringtone
+
+        every { ringtone.isPlaying } returns false
+        manager.stopRingTone()
+        verify(exactly = 0) { ringtone.stop() }
+
+        every { ringtone.isPlaying } returns true
+        manager.stopRingTone()
+        verify(exactly = 1) { ringtone.stop() }
+    }
+
+    @Test
+    fun `vibrateDevice so vibra quando o relogio tem vibrador`() {
+        val vibrator = mockk<Vibrator>(relaxed = true)
+        manager.vibrator = vibrator
+
+        every { vibrator.hasVibrator() } returns false
+        manager.vibrateDevice()
+        verify(exactly = 0) { vibrator.vibrate(any<VibrationEffect>()) }
+
+        every { vibrator.hasVibrator() } returns true
+        manager.vibrateDevice()
+        verify(exactly = 1) { vibrator.vibrate(any<VibrationEffect>()) }
     }
 }
