@@ -17,14 +17,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import davi.android.alarmapp.R
+import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.presentation.theme.PillShape
 
 private val DAY_ICON_MAX_SIZE = 24.dp
 private const val DAYS_PER_ROW = 4
+
+// The alarms keep the English day codes; the initials come from the translated names
+private val DAY_NAMES = mapOf(
+    Constants.DAY_MON to R.string.mon, Constants.DAY_TUE to R.string.tue, Constants.DAY_WED to R.string.wed,
+    Constants.DAY_THU to R.string.thu, Constants.DAY_FRI to R.string.fri, Constants.DAY_SAT to R.string.sat,
+    Constants.DAY_SUN to R.string.sun
+)
 
 @Composable
 fun DayOfWeekIcon(
@@ -87,7 +97,7 @@ fun DaysOfWeek(
                         contentAlignment = Alignment.Center
                     ) {
                         DayOfWeekIcon(
-                            dayInitial = day.take(1),
+                            dayInitial = (DAY_NAMES[day]?.let { stringResource(it) } ?: day).take(1),
                             isSelected = day in selectedDays
                         )
                     }

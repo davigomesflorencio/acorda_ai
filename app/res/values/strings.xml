@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name">Acordaí</string>
+    <string name="app_name" translatable="false">Acordaí</string>
 
     <string name="add">Add</string>
-    <string name="appname">Acordaí</string>
+    <string name="appname" translatable="false">Acordaí</string>
     <string name="exclude">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="alarm_time">Alarm Time</string>
-    <string name="description_switch_button_activate_alarm">Split Switch Button Sample</string>
+    <string name="description_switch_button_activate_alarm">Turn the alarm on or off</string>
     <string name="description_play_preview">Play Preview</string>
     <string name="description_stop_preview">Stop Preview</string>
     <string name="description_change_sound">Change Sound</string>
@@ -42,6 +42,8 @@
     <string name="about_title">About</string>
     <string name="about_description">Acordaí is an alarm clock made for Wear OS watches.\n\nRepeat alarms on the days you choose, pick the ringtone and vibration, and snooze for 5 minutes up to 3 times.\n\nIt works entirely on your watch: no account, no ads and no internet access.\n\nDeveloped by Davi Gomes Florencio\ndavigomesflorencio.com.br</string>
     <string name="terms_of_use">Terms of Use</string>
+    <string name="language">Language</string>
+    <string name="language_system">Watch language</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="app_version">App Version: %1$s</string>
     <string name="rate_app">Rate the App</string>
@@ -74,8 +76,8 @@
         \n\n6. Applicable Law and Jurisdiction\nThese Terms of Use shall be governed by and construed in accordance with the laws of Brazil, without giving effect to any principles of conflicts of law.
         \n\n7. Contact\nIf you have any questions about these Terms of Use, please contact us by email: davigomesflorencio@gmail.com
     </string>
-    <string name="github">github.com/davigomesflorencio</string>
-    <string name="portfolio">davigomesflorencio.com.br</string>
+    <string name="github" translatable="false">github.com/davigomesflorencio</string>
+    <string name="portfolio" translatable="false">davigomesflorencio.com.br</string>
     <string name="permission_alarm_exact_necessary">Exact Alarm Permission Necessary</string>
     <string name="text_dialog_permission_alarm_exact">Your alarm application needs permission to schedule exact alarms to function correctly. Please grant this permission in system settings.</string>
     <string name="go_settings">Go to Settings</string>

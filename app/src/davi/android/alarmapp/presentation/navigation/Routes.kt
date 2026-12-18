@@ -35,6 +35,9 @@ data object RouteSettings : NavKey
 data object RouteAbout : NavKey
 
 @Serializable
+data object RouteLanguage : NavKey
+
+@Serializable
 data object RouteTermsOfUse : NavKey
 
 @Serializable
