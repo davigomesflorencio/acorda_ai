@@ -20,6 +20,7 @@ import com.adamglin.phosphoricons.regular.GithubLogo
 import com.adamglin.phosphoricons.regular.Globe
 import com.adamglin.phosphoricons.regular.Info
 import com.adamglin.phosphoricons.regular.Package
+import com.adamglin.phosphoricons.regular.Translate
 import com.adamglin.phosphoricons.regular.ShieldCheck
 import com.adamglin.phosphoricons.regular.Star
 import androidx.wear.compose.material3.MaterialTheme
@@ -42,6 +43,7 @@ import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.ScreenScaffold
 import davi.android.alarmapp.R
 import davi.android.alarmapp.presentation.navigation.RouteAbout
+import davi.android.alarmapp.presentation.navigation.RouteLanguage
 import davi.android.alarmapp.presentation.navigation.RoutePrivacyPolicy
 import davi.android.alarmapp.presentation.navigation.RouteTermsOfUse
 
@@ -96,6 +98,23 @@ fun Settings(
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(stringResource(R.string.about_title))
+                }
+            }
+            item {
+                Button(
+                    onClick = { backStack.add(RouteLanguage) },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        PhosphorIcons.Regular.Translate,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.secondary
+                    )
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text(stringResource(R.string.language))
                 }
             }
             item {

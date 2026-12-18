@@ -18,6 +18,7 @@ import davi.android.alarmapp.presentation.screens.alarms.Alarms
 import davi.android.alarmapp.presentation.screens.detailsAlarm.DetailsAlarmScreen
 import davi.android.alarmapp.presentation.screens.editAlarm.EditAlarm
 import davi.android.alarmapp.presentation.screens.editDetailsAlarm.EditDetailsAlarm
+import davi.android.alarmapp.presentation.screens.language.LanguageScreen
 import davi.android.alarmapp.presentation.screens.privacypolicy.PrivacyPolicy
 import davi.android.alarmapp.presentation.screens.ringtone.RingtoneSettingsScreen
 import davi.android.alarmapp.presentation.screens.settings.Settings
@@ -25,9 +26,14 @@ import davi.android.alarmapp.presentation.screens.splash.SplashScreen
 import davi.android.alarmapp.presentation.screens.termsofuse.TermsOfUse
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
 import davi.android.alarmapp.presentation.viewmodel.AlarmsViewModel
+import davi.android.alarmapp.presentation.viewmodel.LanguageViewModel
 
 @Composable
-fun AlarmAppNavigation(addAlarmViewModel: AddAlarmViewModel, alarmsViewModel: AlarmsViewModel) {
+fun AlarmAppNavigation(
+    addAlarmViewModel: AddAlarmViewModel,
+    alarmsViewModel: AlarmsViewModel,
+    languageViewModel: LanguageViewModel
+) {
     val backStack = remember { mutableStateListOf<Any>(RouteSplash) }
     Column(
         verticalArrangement = Arrangement.Center,
@@ -74,6 +80,10 @@ fun AlarmAppNavigation(addAlarmViewModel: AddAlarmViewModel, alarmsViewModel: Al
 
                     is RouteAbout -> NavEntry(key) {
                         About()
+                    }
+
+                    is RouteLanguage -> NavEntry(key) {
+                        LanguageScreen(languageViewModel)
                     }
 
                     is RouteSettings -> NavEntry(key) {

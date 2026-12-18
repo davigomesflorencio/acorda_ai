@@ -1,0 +1,79 @@
+<resources>
+    <string name="add">Añadir</string>
+    <string name="exclude">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="alarm_time">Hora de la alarma</string>
+    <string name="description_switch_button_activate_alarm">Activar o desactivar la alarma</string>
+    <string name="description_play_preview">Escuchar vista previa</string>
+    <string name="description_stop_preview">Detener vista previa</string>
+    <string name="description_change_sound">Cambiar sonido</string>
+    <string name="selected_ringtone">Tono elegido</string>
+    <string name="silent_or_none">Silencio o ninguno</string>
+    <string name="silent">Silencio</string>
+    <string name="alarm_ringtone">Tono de la alarma</string>
+    <string name="select">Elegir</string>
+    <string name="select_alarm_sound">Elegir sonido de la alarma</string>
+    <string name="save">Guardar</string>
+    <string name="customize_alarm">Personalizar alarma</string>
+    <string name="repeat">Repetir</string>
+    <string name="off">Desactivado</string>
+    <string name="sound">Sonido</string>
+    <string name="error_playing_sound">Error al reproducir el sonido</string>
+    <string name="vibration">Vibración</string>
+    <string name="snooze">Posponer</string>
+    <string name="minutes_3_times">5 minutos, 3 veces</string>
+    <string name="sun">DOM</string>
+    <string name="mon">LUN</string>
+    <string name="tue">MAR</string>
+    <string name="wed">MIÉ</string>
+    <string name="thu">JUE</string>
+    <string name="fri">VIE</string>
+    <string name="sat">SÁB</string>
+    <string name="alarm">Alarma</string>
+    <string name="stop">Detener</string>
+    <string name="notification_channel_name">Alarmas</string>
+    <string name="notification_channel_description">Notificaciones que se muestran mientras suena una alarma</string>
+    <string name="unknown_sound">Sonido desconocido</string>
+    <string name="config">Ajustes</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="about_title">Acerca de</string>
+    <string name="about_description">Acordaí es un despertador hecho para relojes Wear OS.\n\nRepite alarmas los días que elijas, escoge el tono y la vibración y pospón 5 minutos hasta 3 veces.\n\nFunciona por completo en tu reloj: sin cuenta, sin anuncios y sin acceso a internet.\n\nDesarrollado por Davi Gomes Florencio\ndavigomesflorencio.com.br</string>
+    <string name="terms_of_use">Términos de uso</string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Idioma del reloj</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="app_version">Versión de la app: %1$s</string>
+    <string name="rate_app">Valorar la app</string>
+    <string name="privacy_policy_title">Política de privacidad: Acordaí</string>
+    <string name="privacy_policy_content">
+        Última actualización: 14 de diciembre de 2026
+        \n\n1. Datos recopilados\nAcordaí no recopila ni comparte datos personales. No hay cuenta, anuncios, analíticas ni rastreo.
+        \n\n2. Datos guardados en tu reloj\nTus alarmas (hora, días, tono, vibración y posponer) se guardan solo en tu reloj. El desarrollador no tiene acceso a ellas.
+        \n\n3. Internet\nLa app no tiene permiso de internet y no se conecta a ningún servidor. La fuente de los textos la proporcionan los servicios de Google Play.
+        \n\n4. Permisos\nAlarmas exactas, servicio en primer plano e inicio tras reiniciar: sonar a la hora correcta, incluso después de que el reloj se reinicie.
+        \n\nNotificaciones, alertas a pantalla completa y vibración: avisarte cuando suena una alarma.
+        \n\nArchivos de audio: reproducir el tono que elijas. Ningún archivo de audio se copia ni se envía.
+        \n\nEstado de la red: lo añade la biblioteca de Android que ejecuta tareas en segundo plano. No da acceso a internet.
+        \n\n5. Copia de seguridad del sistema\nSi la copia de seguridad de Android está activada, tus alarmas pueden incluirse en la copia de tu cuenta de Google, que tú controlas.
+        \n\n6. Cómo borrar tus datos\nElimina las alarmas en la app, borra los datos de la app en los ajustes del reloj o desinstala la app.
+        \n\n7. Menores\nLa app no recopila datos personales de nadie, incluidos los menores.
+        \n\n8. Cambios\nLos cambios en esta política se publican en el sitio web, con la fecha de actualización.
+        \n\n9. Contacto\ndavigomesflorencio@gmail.com
+        \n\nEsta política también está disponible en davigomesflorencio.com.br/acordai/privacy-policy
+    </string>
+    <string name="terms_of_use_title">Términos de uso: Acordaí</string>
+    <string name="terms_of_use_content">
+        Última actualización: 14 de diciembre de 2026
+        \n\nEstos Términos de Uso rigen el uso de la aplicación Acordaí (\"la Aplicación\"). Al acceder o usar la Aplicación, aceptas cumplir estos Términos.
+        \n\n1. Uso de la Aplicación\nLa Aplicación se desarrolló para funcionar como despertador en dispositivos Wear OS. Aceptas usarla solo con fines lícitos y de acuerdo con estos Términos.
+        \n\n2. Propiedad intelectual\nTodo el contenido, las funciones y la funcionalidad (incluidos, entre otros, el código fuente, textos, gráficos, logotipos, iconos, imágenes y su selección y disposición) pertenecen a Acordaí, a sus licenciantes o a otros proveedores de dicho material, y están protegidos por las leyes de derechos de autor, marcas, patentes y demás leyes de propiedad intelectual.
+        \n\n3. Exclusión de garantías\nLa Aplicación se ofrece \"tal cual\" y \"según disponibilidad\", sin garantías de ningún tipo, expresas o implícitas, incluidas, entre otras, las garantías implícitas de comerciabilidad, idoneidad para un fin determinado y no infracción.
+        \n\n4. Limitación de responsabilidad\nEn ningún caso Acordaí, sus afiliados, licenciantes, proveedores de servicios, empleados, agentes, directivos y gerentes serán responsables de daños de ningún tipo, bajo ninguna teoría jurídica, derivados de o relacionados con tu uso, o la imposibilidad de uso, de la Aplicación.
+        \n\n5. Cambios en los Términos de Uso\nPodemos revisar y actualizar estos Términos de Uso periódicamente, a nuestra entera discreción. Todos los cambios entran en vigor en cuanto se publican y se aplican a todo acceso y uso posterior de la Aplicación.
+        \n\n6. Ley aplicable y jurisdicción\nEstos Términos de Uso se rigen e interpretan de acuerdo con las leyes de Brasil, sin aplicar normas sobre conflictos de leyes.
+        \n\n7. Contacto\nSi tienes preguntas sobre estos Términos de Uso, escríbenos al correo: davigomesflorencio@gmail.com
+    </string>
+    <string name="permission_alarm_exact_necessary">Se necesita el permiso de alarma exacta</string>
+    <string name="text_dialog_permission_alarm_exact">La app necesita permiso para programar alarmas exactas y funcionar correctamente. Concede este permiso en los ajustes del sistema.</string>
+    <string name="go_settings">Abrir ajustes</string>
+</resources>

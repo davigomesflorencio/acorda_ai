@@ -24,6 +24,7 @@ import davi.android.alarmapp.presentation.navigation.AlarmAppNavigation
 import davi.android.alarmapp.presentation.theme.AlarmAppTheme
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
 import davi.android.alarmapp.presentation.viewmodel.AlarmsViewModel
+import davi.android.alarmapp.presentation.viewmodel.LanguageViewModel
 import davi.android.alarmapp.service.AlarmService
 import org.koin.android.ext.android.inject
 
@@ -31,6 +32,7 @@ class MainActivity : FragmentActivity() {
 
     private val addAlarmViewModel: AddAlarmViewModel by inject()
     private val alarmsViewModel: AlarmsViewModel by inject()
+    private val languageViewModel: LanguageViewModel by inject()
 
     private var showPermissionRationaleDialog by mutableStateOf(false)
 
@@ -54,7 +56,7 @@ class MainActivity : FragmentActivity() {
             AlarmAppTheme {
                 // timeText is empty to keep the screens as they were before AppScaffold was added.
                 AppScaffold(timeText = {}) {
-                    AlarmAppNavigation(addAlarmViewModel, alarmsViewModel)
+                    AlarmAppNavigation(addAlarmViewModel, alarmsViewModel, languageViewModel)
 
                     AlertDialog(
                         visible = showPermissionRationaleDialog,
