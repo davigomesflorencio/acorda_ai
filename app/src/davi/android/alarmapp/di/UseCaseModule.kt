@@ -2,6 +2,7 @@ package davi.android.alarmapp.di
 
 import davi.android.alarmapp.domain.usecase.DeleteAlarmUseCase
 import davi.android.alarmapp.domain.usecase.GetAlarmByIdUseCase
+import davi.android.alarmapp.domain.usecase.GetAlarmRingtonesUseCase
 import davi.android.alarmapp.domain.usecase.GetAlarmsUseCase
 import davi.android.alarmapp.domain.usecase.GetLanguageUseCase
 import davi.android.alarmapp.domain.usecase.RescheduleAlarmsUseCase
@@ -25,4 +26,5 @@ val useCaseModule = module {
     factory { SnoozeAlarmUseCase(get(), get()) }
     factory { GetLanguageUseCase(get()) }
     factory { SetLanguageUseCase(get()) }
+    factory { GetAlarmRingtonesUseCase(get()) }
 }

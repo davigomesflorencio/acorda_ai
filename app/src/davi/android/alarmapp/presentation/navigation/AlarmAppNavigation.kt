@@ -20,6 +20,7 @@ import davi.android.alarmapp.presentation.screens.editAlarm.EditAlarm
 import davi.android.alarmapp.presentation.screens.editDetailsAlarm.EditDetailsAlarm
 import davi.android.alarmapp.presentation.screens.language.LanguageScreen
 import davi.android.alarmapp.presentation.screens.privacypolicy.PrivacyPolicy
+import davi.android.alarmapp.presentation.screens.ringtone.RingtonePickerScreen
 import davi.android.alarmapp.presentation.screens.ringtone.RingtoneSettingsScreen
 import davi.android.alarmapp.presentation.screens.settings.Settings
 import davi.android.alarmapp.presentation.screens.splash.SplashScreen
@@ -76,6 +77,10 @@ fun AlarmAppNavigation(
 
                     is RouteRingtone -> NavEntry(key) {
                         RingtoneSettingsScreen(addAlarmViewModel, backStack)
+                    }
+
+                    is RouteRingtonePicker -> NavEntry(key) {
+                        RingtonePickerScreen(addAlarmViewModel, backStack)
                     }
 
                     is RouteAbout -> NavEntry(key) {

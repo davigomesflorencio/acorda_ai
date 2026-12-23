@@ -8,6 +8,7 @@ import org.robolectric.RuntimeEnvironment
 private val strings = mapOf(
     R.string.silent to "Silent",
     R.string.unknown_sound to "Unknown Sound",
+    R.string.default_alarm_sound to "Default alarm sound",
     R.string.alarm to "Alarm",
     R.string.stop to "Stop",
     R.string.snooze to "Snooze",

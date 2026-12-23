@@ -15,18 +15,25 @@ import androidx.lifecycle.viewModelScope
 import davi.android.alarmapp.R
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.model.Alarm
+import davi.android.alarmapp.domain.model.AlarmRingtone
+import davi.android.alarmapp.domain.usecase.GetAlarmRingtonesUseCase
 import davi.android.alarmapp.domain.usecase.SaveAlarmUseCase
 import davi.android.alarmapp.domain.usecase.UpdateAlarmUseCase
 import davi.android.alarmapp.domain.vibration.ManagerVibrationAndSound
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class AddAlarmViewModel(
     application: Application,
     private val saveAlarmUseCase: SaveAlarmUseCase,
     private val updateAlarmUseCase: UpdateAlarmUseCase,
+    private val getAlarmRingtonesUseCase: GetAlarmRingtonesUseCase,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : AndroidViewModel(application) {
 
     private val appContext: Context = getApplication<Application>().applicationContext
@@ -54,6 +61,9 @@ class AddAlarmViewModel(
     private val _ringtoneUri = MutableStateFlow<Uri?>(null)
     val ringtoneUri: StateFlow<Uri?> = _ringtoneUri.asStateFlow()
 
+    private val _availableRingtones = MutableStateFlow<List<AlarmRingtone>>(emptyList())
+    val availableRingtones: StateFlow<List<AlarmRingtone>> = _availableRingtones.asStateFlow()
+
     val ringtoneTitle: MutableState<String?> = mutableStateOf("")
 
     private var currentRingtone: Ringtone? = null
@@ -68,6 +78,14 @@ class AddAlarmViewModel(
         managerVibrationAndSound.init()
 
         getDefaultRingtoneUri(RingtoneManager.TYPE_ALARM)?.let { onRingtoneSelected(it) }
+    }
+
+    fun loadAvailableRingtones() {
+        viewModelScope.launch {
+            _availableRingtones.value = withContext(ioDispatcher) {
+                getAlarmRingtonesUseCase()
+            }
+        }
     }
 
     fun onRingtoneSelected(uri: Uri?) {

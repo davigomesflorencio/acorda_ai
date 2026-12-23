@@ -1,11 +1,5 @@
 package davi.android.alarmapp.presentation.screens.ringtone
 
-import android.app.Activity
-import android.content.Intent
-import android.media.RingtoneManager
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.wear.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,7 +27,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.core.content.IntentCompat
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material3.Button
@@ -41,17 +34,19 @@ import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.EdgeButtonSize
 import androidx.wear.compose.material3.Icon
+import androidx.wear.compose.material3.IconButton
+import androidx.wear.compose.material3.IconButtonDefaults
+import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.Text
 import com.adamglin.PhosphorIcons
 import com.adamglin.phosphoricons.Fill
 import com.adamglin.phosphoricons.Regular
 import com.adamglin.phosphoricons.fill.Play
 import com.adamglin.phosphoricons.fill.Stop
 import com.adamglin.phosphoricons.regular.MusicNote
-import androidx.wear.compose.material3.IconButton
-import androidx.wear.compose.material3.IconButtonDefaults
-import androidx.wear.compose.material3.ScreenScaffold
-import androidx.wear.compose.material3.Text
 import davi.android.alarmapp.R
+import davi.android.alarmapp.presentation.navigation.RouteRingtonePicker
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
 
 @Composable
@@ -66,26 +61,10 @@ fun RingtoneSettingsScreen(
     val ringtoneTitle by viewModel.ringtoneTitle
     var isPlayingPreview by remember { mutableStateOf(false) }
 
-    val ringtonePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val uri = result.data?.let {
-                IntentCompat.getParcelableExtra(it, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
-            }
-            viewModel.onRingtoneSelected(uri) // ViewModel handles nullability and fetching title
+    DisposableEffect(Unit) {
+        onDispose {
+            viewModel.stopPreview()
         }
-    }
-    val title = stringResource(R.string.select_alarm_sound)
-    fun openRingtonePicker() {
-        val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
-            putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM) // Or TYPE_NOTIFICATION
-            putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, title)
-            putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, selectedRingtoneUri)
-            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
-            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
-        }
-        ringtonePickerLauncher.launch(intent)
     }
 
     ScreenScaffold(
@@ -100,6 +79,8 @@ fun RingtoneSettingsScreen(
                     overscrollEffect = rememberOverscrollEffect()
                 ),
                 onClick = {
+                    viewModel.stopPreview()
+                    isPlayingPreview = false
                     backStack.removeLastOrNull()
                 },
                 buttonSize = EdgeButtonSize.Small,
@@ -113,8 +94,8 @@ fun RingtoneSettingsScreen(
                     style = MaterialTheme.typography.labelSmall
                 )
             }
-        })
-    { contentPadding ->
+        }
+    ) { contentPadding ->
         ScalingLazyColumn(
             state = state,
             modifier = Modifier
@@ -134,7 +115,7 @@ fun RingtoneSettingsScreen(
             }
             item {
                 Text(
-                    text = ringtoneTitle ?: stringResource(R.string.silent_or_none), // Display title or fallback
+                    text = ringtoneTitle ?: stringResource(R.string.silent_or_none),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.padding(vertical = 2.dp)
@@ -147,7 +128,11 @@ fun RingtoneSettingsScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Button(
-                        onClick = { openRingtonePicker() },
+                        onClick = {
+                            viewModel.stopPreview()
+                            isPlayingPreview = false
+                            backStack.add(RouteRingtonePicker)
+                        },
                         modifier = Modifier.fillMaxWidth(.7f),
                         colors = ButtonDefaults.filledVariantButtonColors(
                             containerColor = MaterialTheme.colorScheme.secondary
@@ -168,7 +153,7 @@ fun RingtoneSettingsScreen(
                         }
                     }
                     Spacer(Modifier.width(2.dp))
-                    if (selectedRingtoneUri != null) { // Only show play/stop if a ringtone is selected
+                    if (selectedRingtoneUri != null) {
                         IconButton(
                             onClick = {
                                 if (isPlayingPreview) {

@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
@@ -228,7 +229,9 @@ fun Settings(
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(
                         stringResource(R.string.github), // Assuming you have a github string resource
-                        style = MaterialTheme.typography.bodySmall
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -252,26 +255,9 @@ fun Settings(
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(
                         stringResource(R.string.portfolio), // Assuming you have a portfolio string resource
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
-            item {
-                Row(
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(top = 15.dp)
-                ) {
-                    Icon(
-                        PhosphorIcons.Fill.Heart,
-                        contentDescription = "Dev Name",
-                        tint = Color.Red,
-                        modifier = Modifier.size(ButtonDefaults.SmallIconSize)
-                    )
-                    Spacer(Modifier.size(6.dp))
-                    Text(
-                        "Developer Xing.DEV",
-                        style = MaterialTheme.typography.labelSmall
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }

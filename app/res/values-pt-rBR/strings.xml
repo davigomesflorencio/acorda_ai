@@ -13,6 +13,7 @@
     <string name="alarm_ringtone">Toque do alarme</string>
     <string name="select">Escolher</string>
     <string name="select_alarm_sound">Escolher som do alarme</string>
+    <string name="default_alarm_sound">Som de alarme padrão</string>
     <string name="save">Salvar</string>
     <string name="customize_alarm">Personalizar alarme</string>
     <string name="repeat">Repetir</string>
