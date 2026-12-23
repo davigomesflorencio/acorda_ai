@@ -98,7 +98,11 @@ fun Settings(
                         tint = MaterialTheme.colorScheme.secondary
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.about_title))
+                    Text(
+                        text = stringResource(R.string.about_title),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
             item {
@@ -115,7 +119,11 @@ fun Settings(
                         tint = MaterialTheme.colorScheme.secondary
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.language))
+                    Text(
+                        text = stringResource(R.string.language),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
             item {
@@ -133,7 +141,11 @@ fun Settings(
                         tint = MaterialTheme.colorScheme.secondary
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.terms_of_use))
+                    Text(
+                        text = stringResource(R.string.terms_of_use),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
             item {
@@ -151,7 +163,11 @@ fun Settings(
                         tint = MaterialTheme.colorScheme.secondary
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.privacy_policy))
+                    Text(
+                        text = stringResource(R.string.privacy_policy),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
             item {
@@ -173,6 +189,8 @@ fun Settings(
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(
                         text = stringResource(R.string.app_version, "1.5.4"),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -206,7 +224,11 @@ fun Settings(
                         tint = MaterialTheme.colorScheme.secondary
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.rate_app))
+                    Text(
+                        text = stringResource(R.string.rate_app),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
             }
             item {

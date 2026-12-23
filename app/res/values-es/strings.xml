@@ -42,8 +42,8 @@
     <string name="terms_of_use">Términos de uso</string>
     <string name="language">Idioma</string>
     <string name="language_system">Idioma del reloj</string>
-    <string name="privacy_policy">Política de privacidad</string>
-    <string name="app_version">Versión de la app: %1$s</string>
+    <string name="privacy_policy">Privacidad</string>
+    <string name="app_version">Versión %1$s</string>
     <string name="rate_app">Valorar la app</string>
     <string name="privacy_policy_title">Política de privacidad: Acordaí</string>
     <string name="privacy_policy_content">
