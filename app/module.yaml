@@ -55,7 +55,7 @@ settings:
     minSdk: 33
     targetSdk: 36
     compileSdk: 36
-    versionCode: 14
-    versionName: "1.6.2"
+    versionCode: 15
+    versionName: "1.6.3"
     signing:
       enabled: true
