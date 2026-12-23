@@ -13,6 +13,7 @@
     <string name="alarm_ringtone">Tono de la alarma</string>
     <string name="select">Elegir</string>
     <string name="select_alarm_sound">Elegir sonido de la alarma</string>
+    <string name="default_alarm_sound">Sonido de alarma predeterminado</string>
     <string name="save">Guardar</string>
     <string name="customize_alarm">Personalizar alarma</string>
     <string name="repeat">Repetir</string>
@@ -41,8 +42,8 @@
     <string name="terms_of_use">Términos de uso</string>
     <string name="language">Idioma</string>
     <string name="language_system">Idioma del reloj</string>
-    <string name="privacy_policy">Política de privacidad</string>
-    <string name="app_version">Versión de la app: %1$s</string>
+    <string name="privacy_policy">Privacidad</string>
+    <string name="app_version">Versión %1$s</string>
     <string name="rate_app">Valorar la app</string>
     <string name="privacy_policy_title">Política de privacidad: Acordaí</string>
     <string name="privacy_policy_content">

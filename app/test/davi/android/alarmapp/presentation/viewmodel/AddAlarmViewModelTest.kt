@@ -6,6 +6,8 @@ import android.media.RingtoneManager
 import android.net.Uri
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.domain.model.Alarm
+import davi.android.alarmapp.domain.model.AlarmRingtone
+import davi.android.alarmapp.domain.usecase.GetAlarmRingtonesUseCase
 import davi.android.alarmapp.domain.usecase.SaveAlarmUseCase
 import davi.android.alarmapp.domain.usecase.UpdateAlarmUseCase
 import davi.android.alarmapp.spyApplication
@@ -42,6 +44,7 @@ class AddAlarmViewModelTest {
 
     private val saveAlarmUseCase = mockk<SaveAlarmUseCase>()
     private val updateAlarmUseCase = mockk<UpdateAlarmUseCase>(relaxed = true)
+    private val getAlarmRingtonesUseCase = mockk<GetAlarmRingtonesUseCase>(relaxed = true)
     private lateinit var viewModel: AddAlarmViewModel
 
     private val alarm = Alarm(
@@ -60,7 +63,13 @@ class AddAlarmViewModelTest {
         every { RingtoneManager.getRingtone(any(), any()) } returns ringtone
         coEvery { saveAlarmUseCase(any()) } returns 1L
 
-        viewModel = AddAlarmViewModel(spyApplication(), saveAlarmUseCase, updateAlarmUseCase)
+        viewModel = AddAlarmViewModel(
+            spyApplication(),
+            saveAlarmUseCase,
+            updateAlarmUseCase,
+            getAlarmRingtonesUseCase,
+            UnconfinedTestDispatcher()
+        )
     }
 
     @After
@@ -170,5 +179,19 @@ class AddAlarmViewModelTest {
         viewModel.onRingtoneSelected(chosenUri)
 
         assertEquals("Unknown Sound", viewModel.ringtoneTitle.value)
+    }
+
+    @Test
+    fun `loadAvailableRingtones popula availableRingtones com os toques do use case`() = runTest {
+        val expected = listOf(
+            AlarmRingtone(title = "Default (Oxygen)", uri = defaultUri.toString(), isDefault = true),
+            AlarmRingtone(title = "Silent", uri = null),
+            AlarmRingtone(title = "Oxygen", uri = chosenUri.toString())
+        )
+        every { getAlarmRingtonesUseCase() } returns expected
+
+        viewModel.loadAvailableRingtones()
+
+        assertEquals(expected, viewModel.availableRingtones.value)
     }
 }

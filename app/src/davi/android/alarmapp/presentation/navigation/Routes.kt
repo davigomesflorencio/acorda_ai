@@ -29,6 +29,9 @@ data class RouteEditDetailsAlarm(val alarm: Alarm) : NavKey
 data object RouteRingtone : NavKey
 
 @Serializable
+data object RouteRingtonePicker : NavKey
+
+@Serializable
 data object RouteSettings : NavKey
 
 @Serializable

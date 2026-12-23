@@ -13,6 +13,7 @@ class R {
         const val snooze = 6
         const val notification_channel_name = 7
         const val notification_channel_description = 8
+        const val default_alarm_sound = 9
     }
 
     object drawable {
