@@ -1,6 +1,7 @@
 package davi.android.alarmapp.presentation.screens.settings
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -26,6 +27,7 @@ import com.adamglin.phosphoricons.regular.Star
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +56,14 @@ fun Settings(
 ) {
     val context = LocalContext.current
     val state = rememberScalingLazyListState()
+    val appVersion = remember(context) {
+        runCatching {
+            context.packageManager.getPackageInfo(
+                context.packageName,
+                PackageManager.PackageInfoFlags.of(0)
+            ).versionName
+        }.getOrNull().orEmpty().ifBlank { "1.6.3" }
+    }
 
     ScreenScaffold(
         scrollState = state
@@ -188,7 +198,7 @@ fun Settings(
                     )
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(
-                        text = stringResource(R.string.app_version, "1.5.4"),
+                        text = stringResource(R.string.app_version, appVersion),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth()
