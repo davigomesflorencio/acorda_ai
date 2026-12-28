@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).parent
 REPO = HERE.parent
-SHOTS_V160 = REPO / 'screenshots/v1.6.0'
+SHOTS_PLAYSTORE = REPO / 'screenshots/playstore'
 SHOTS_V163 = REPO / 'screenshots/fix-wear-ui-guidelines'
 FONTS = HERE / 'fonts'
 ICON = REPO / 'app/ic_launcher-playstore.png'
@@ -28,28 +28,28 @@ MINT_CYAN = '#80f3eb'
 SLIDES = [
     (
         '01_acordai',
-        SHOTS_V160 / '01-ringing.png',
+        SHOTS_PLAYSTORE / '01-ringing.png',
         '#dff3ef',
         None,
         None,
     ),
     (
         '02_alarmes',
-        SHOTS_V160 / '02-alarms.png',
+        SHOTS_PLAYSTORE / '02-alarms.png',
         '#e6f4ea',
         'Seus alarmes\nno pulso',
         ['Liga e desliga com um toque', 'Os dias de cada alarme à vista', 'Funciona sem o celular'],
     ),
     (
         '03_tocando',
-        SHOTS_V160 / '01-ringing.png',
+        SHOTS_PLAYSTORE / '01-ringing.png',
         '#e0eff8',
         'Hora de\nacordar',
         ['A tela abre sozinha', 'Parar ou soneca com um toque', 'Toca mesmo com o app fechado'],
     ),
     (
         '04_dias',
-        SHOTS_V160 / '06-days.png',
+        SHOTS_PLAYSTORE / '05-days.png',
         '#fff2dd',
         'Repita nos\ndias certos',
         ['Escolha os dias da semana', 'Volta a tocar toda semana', 'Continua após reiniciar'],
@@ -63,7 +63,7 @@ SLIDES = [
     ),
     (
         '06_soneca',
-        SHOTS_V160 / '08-snooze.png',
+        SHOTS_PLAYSTORE / '07-snooze.png',
         '#062c2b',
         'Soneca e\nvibração',
         ['Soneca de 5 minutos', 'Até 3 vezes por alarme', 'Vibração opcional'],
@@ -166,9 +166,9 @@ def feature_graphic():
     canvas = Image.composite(Image.new('RGB', size, TEAL), Image.new('RGB', size, NAVY), ramp)
 
     devices = (
-        (SHOTS_V160 / '02-alarms.png', 9, (985, 445), 520),
-        (SHOTS_V160 / '06-days.png', -9, (1445, 445), 520),
-        (SHOTS_V160 / '01-ringing.png', 0, (1215, 405), 640),
+        (SHOTS_PLAYSTORE / '02-alarms.png', 9, (985, 445), 520),
+        (SHOTS_PLAYSTORE / '05-days.png', -9, (1445, 445), 520),
+        (SHOTS_PLAYSTORE / '01-ringing.png', 0, (1215, 405), 640),
     )
     for shot_path, angle, center, height in devices:
         device = watch(shot_path, round(height * 0.52))

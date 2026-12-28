@@ -3,8 +3,11 @@ package davi.android.alarmapp.presentation.screens.ringtone
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -23,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -101,28 +105,34 @@ fun RingtoneSettingsScreen(
             }
         }
     ) { contentPadding ->
+        val layoutDirection = LocalLayoutDirection.current
         TransformingLazyColumn(
             state = columnState,
-            contentPadding = contentPadding,
+            contentPadding = PaddingValues(
+                start = contentPadding.calculateStartPadding(layoutDirection),
+                top = 8.dp,
+                end = contentPadding.calculateEndPadding(layoutDirection),
+                bottom = contentPadding.calculateBottomPadding()
+            ),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .selectableGroup(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item {
-                ListHeader(
+                Text(
+                    text = stringResource(R.string.alarm_ringtone),
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .transformedHeight(this, transformationSpec)
-                        .minimumVerticalContentPadding(ListHeaderDefaults.minimumTopListContentPadding),
-                    transformation = SurfaceTransformation(transformationSpec)
-                ) {
-                    Text(
-                        text = stringResource(R.string.alarm_ringtone),
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.labelSmall
-                    )
-                }
+                        .graphicsLayer {
+                            with(transformationSpec) {
+                                applyContentTransformation(scrollProgress)
+                            }
+                        }
+                )
             }
             item {
                 Text(
@@ -131,7 +141,6 @@ fun RingtoneSettingsScreen(
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .minimumVerticalContentPadding(ListHeaderDefaults.minimumBottomListContentPadding)
                         .graphicsLayer {
                             with(transformationSpec) {
                                 applyContentTransformation(scrollProgress)
@@ -146,7 +155,6 @@ fun RingtoneSettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .transformedHeight(this, transformationSpec)
-                        .minimumVerticalContentPadding(ButtonDefaults.minimumVerticalListContentPadding)
                         .graphicsLayer {
                             with(transformationSpec) {
                                 applyContainerTransformation(scrollProgress)
@@ -160,27 +168,26 @@ fun RingtoneSettingsScreen(
                             backStack.add(RouteRingtonePicker)
                         },
                         modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                         colors = ButtonDefaults.filledVariantButtonColors(
                             containerColor = MaterialTheme.colorScheme.secondary
                         ),
-                        icon = {
-                            Icon(
-                                imageVector = PhosphorIcons.Regular.MusicNote,
-                                contentDescription = stringResource(R.string.description_change_sound),
-                                tint = Color.Black,
-                                modifier = Modifier.size(ButtonDefaults.IconSize)
-                            )
-                        },
-                        label = {
-                            Text(
-                                stringResource(R.string.selected_ringtone),
-                                color = Color.Black,
-                                style = MaterialTheme.typography.labelSmall,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    )
+                    ) {
+                        Icon(
+                            imageVector = PhosphorIcons.Regular.MusicNote,
+                            contentDescription = stringResource(R.string.description_change_sound),
+                            tint = Color.Black,
+                            modifier = Modifier.size(ButtonDefaults.IconSize)
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            stringResource(R.string.selected_ringtone),
+                            color = Color.Black,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                     if (selectedRingtoneUri != null) {
                         Spacer(Modifier.width(2.dp))
                         IconButton(
