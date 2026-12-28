@@ -2,17 +2,11 @@ package davi.android.alarmapp.presentation.screens.editDetailsAlarm
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.wear.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,24 +16,30 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
-import androidx.wear.compose.material3.Button
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.EdgeButtonSize
+import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.ListHeaderDefaults
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
-import androidx.wear.compose.material3.SplitSwitchButton
-import androidx.wear.compose.material3.SwitchButtonDefaults
+import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
 import davi.android.alarmapp.R
 import davi.android.alarmapp.domain.model.Alarm
 import davi.android.alarmapp.presentation.navigation.AlarmDaysWeekScreen
+import davi.android.alarmapp.presentation.navigation.RouteEditDetailsAlarm
 import davi.android.alarmapp.presentation.navigation.RouteRingtone
-import davi.android.alarmapp.presentation.screens.detailsAlarm.DaysOfWeek
+import davi.android.alarmapp.presentation.screens.detailsAlarm.alarmCustomizationItems
+import davi.android.alarmapp.presentation.screens.detailsAlarm.alarmSplitSwitchColors
 import davi.android.alarmapp.presentation.viewmodel.AddAlarmViewModel
 import kotlinx.coroutines.launch
 
@@ -50,38 +50,22 @@ fun EditDetailsAlarm(
     alarm: Alarm
 ) {
     val scope = rememberCoroutineScope()
-    val state = rememberScalingLazyListState()
-    val horizontalPadding = LocalConfiguration.current.screenWidthDp.dp * 0.052f
-    val verticalPadding = LocalConfiguration.current.screenHeightDp.dp * 0.16f
+    val columnState = rememberTransformingLazyColumnState()
+    val transformationSpec = rememberTransformationSpec()
 
     var soundActive by remember { mutableStateOf(alarm.soundActive) }
     var alarmVibrate by remember { mutableStateOf(alarm.vibration) }
     var snoozeActive by remember { mutableStateOf(alarm.snoozeActive) }
 
-    var ringtoneTitle by addAlarmViewModel.ringtoneTitle
-
-    val customSplitSwitchColors = SwitchButtonDefaults.splitSwitchButtonColors(
-        checkedContainerColor = MaterialTheme.colorScheme.secondary,
-        uncheckedContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f),
-        checkedContentColor = Color.Black,
-        uncheckedContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f),
-        checkedSplitContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-        uncheckedSplitContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.2f),
-        checkedThumbIconColor = Color.White,
-        checkedThumbColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-        checkedSecondaryContentColor = Color.Black,
-        uncheckedSecondaryContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f),
-        checkedTrackColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        checkedTrackBorderColor = MaterialTheme.colorScheme.onSecondaryContainer,
-    )
+    val ringtoneTitle by addAlarmViewModel.ringtoneTitle
+    val splitSwitchColors = alarmSplitSwitchColors()
 
     ScreenScaffold(
-        scrollState = state,
-        contentPadding = PaddingValues(horizontal = horizontalPadding, vertical = verticalPadding),
+        scrollState = columnState,
         edgeButton = {
             EdgeButton(
                 modifier = Modifier.scrollable(
-                    state,
+                    columnState,
                     orientation = Orientation.Vertical,
                     reverseDirection = true,
                     overscrollEffect = rememberOverscrollEffect()
@@ -93,9 +77,7 @@ fun EditDetailsAlarm(
                     scope.launch {
                         addAlarmViewModel.updateAlarm(alarm)
                     }
-                    backStack.remove(
-                        davi.android.alarmapp.presentation.navigation.RouteEditDetailsAlarm(alarm)
-                    )
+                    backStack.remove(RouteEditDetailsAlarm(alarm))
                     backStack.removeLastOrNull()
                 },
                 buttonSize = EdgeButtonSize.Small,
@@ -107,165 +89,69 @@ fun EditDetailsAlarm(
                 Text(
                     stringResource(R.string.save),
                     color = Color.White,
-                    style = MaterialTheme.typography.labelSmall
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
-        })
-    { contentPadding ->
-        ScalingLazyColumn(
-            state = state,
+        }
+    ) { contentPadding ->
+        TransformingLazyColumn(
+            state = columnState,
+            contentPadding = contentPadding,
             modifier = Modifier
                 .fillMaxSize()
                 .selectableGroup(),
-            autoCentering = null,
-            contentPadding = contentPadding,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item {
-                Text(
-                    stringResource(R.string.customize_alarm),
-                    style = MaterialTheme.typography.titleMedium
-                )
-            }
-
-            item {
-                Text(
-                    "${addAlarmViewModel.hour.intValue.toString().padStart(2, '0')}:${addAlarmViewModel.minute.intValue.toString().padStart(2, '0')}",
-                    style = MaterialTheme.typography.titleMedium
-                )
-            }
-            item {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ListHeader(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec)
+                        .minimumVerticalContentPadding(
+                            ListHeaderDefaults.minimumTopListContentPadding,
+                            ListHeaderDefaults.minimumBottomListContentPadding
+                        ),
+                    transformation = SurfaceTransformation(transformationSpec)
                 ) {
-                    Button(
-                        onClick = {
-                            backStack.add(AlarmDaysWeekScreen)
-                        },
-                        label = {
-                            Text(
-                                stringResource(R.string.repeat),
-                                color = Color.Black,
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        },
-                        secondaryLabel = {
-                            if (addAlarmViewModel.days.isEmpty())
-                                Text(
-                                    stringResource(R.string.off),
-                                    color = Color.Black,
-                                    style = MaterialTheme.typography.labelSmall
-                                )
-                            else {
-                                DaysOfWeek(
-                                    days = addAlarmViewModel.listDays,
-                                    selectedDays = addAlarmViewModel.days
-                                )
-                            }
-
-                        },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.secondary
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp)
-                    )
-                    SplitSwitchButton(
-                        label = {
-                            Text(
-                                stringResource(R.string.sound),
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        },
-                        checked = soundActive,
-                        onCheckedChange = {
-                            soundActive = it
-                        },
-                        toggleContentDescription = stringResource(R.string.description_switch_button_activate_alarm),
-                        onContainerClick = {
-                        },
-                        enabled = true,
-                        colors = customSplitSwitchColors,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp)
-                    )
-                    Button(
-                        onClick = {
-                            backStack.add(RouteRingtone)
-                        },
-                        label = {
-                            Text(
-                                stringResource(R.string.select_alarm_sound),
-                                color = Color.Black,
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        },
-                        secondaryLabel = {
-                            Text(
-                                ringtoneTitle ?: stringResource(R.string.silent_or_none),
-                                color = Color.Black,
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.secondary
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp)
-                    )
-                    SplitSwitchButton(
-                        label = {
-                            Text(
-                                stringResource(R.string.vibration),
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        },
-                        checked = alarmVibrate,
-                        onCheckedChange = {
-                            alarmVibrate = it
-                        },
-                        toggleContentDescription = stringResource(R.string.description_switch_button_activate_alarm),
-                        onContainerClick = {
-                        },
-                        enabled = true,
-                        colors = customSplitSwitchColors,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp)
-                    )
-                    SplitSwitchButton(
-                        label = {
-                            Text(
-                                stringResource(R.string.snooze),
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        },
-                        secondaryLabel = {
-                            Text(
-                                stringResource(R.string.minutes_3_times),
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        },
-                        checked = snoozeActive,
-                        onCheckedChange = {
-                            snoozeActive = it
-                        },
-                        toggleContentDescription = stringResource(R.string.description_switch_button_activate_alarm),
-                        onContainerClick = {
-                        },
-                        enabled = true,
-                        colors = customSplitSwitchColors,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp)
+                    Text(
+                        text = stringResource(R.string.customize_alarm),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
+            item {
+                Text(
+                    text = "${addAlarmViewModel.hour.intValue.toString().padStart(2, '0')}:${addAlarmViewModel.minute.intValue.toString().padStart(2, '0')}",
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .minimumVerticalContentPadding(ListHeaderDefaults.minimumBottomListContentPadding)
+                        .graphicsLayer {
+                            with(transformationSpec) {
+                                applyContentTransformation(scrollProgress)
+                            }
+                        }
+                )
+            }
+            alarmCustomizationItems(
+                transformationSpec = transformationSpec,
+                splitSwitchColors = splitSwitchColors,
+                listDays = addAlarmViewModel.listDays,
+                selectedDays = addAlarmViewModel.days,
+                soundActive = soundActive,
+                onSoundChange = { soundActive = it },
+                ringtoneTitle = ringtoneTitle,
+                alarmVibrate = alarmVibrate,
+                onVibrateChange = { alarmVibrate = it },
+                snoozeActive = snoozeActive,
+                onSnoozeChange = { snoozeActive = it },
+                onRepeatClick = { backStack.add(AlarmDaysWeekScreen) },
+                onRingtoneClick = { backStack.add(RouteRingtone) }
+            )
         }
     }
 }

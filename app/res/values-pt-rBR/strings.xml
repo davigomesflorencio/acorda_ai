@@ -74,6 +74,7 @@
         \n\n6. Lei aplicável e foro\nEstes Termos de Uso são regidos e interpretados de acordo com as leis do Brasil, sem aplicação de regras de conflito de leis.
         \n\n7. Contato\nSe tiver dúvidas sobre estes Termos de Uso, entre em contato pelo e-mail: davigomesflorencio@gmail.com
     </string>
+    <string name="portfolio_title">Site</string>
     <string name="permission_alarm_exact_necessary">Permissão de alarme exato necessária</string>
     <string name="text_dialog_permission_alarm_exact">O app precisa de permissão para agendar alarmes exatos e funcionar direito. Conceda essa permissão nas configurações do sistema.</string>
     <string name="go_settings">Abrir configurações</string>

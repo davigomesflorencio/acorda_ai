@@ -3,12 +3,11 @@ package davi.android.alarmapp.presentation.screens.ringtone
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
@@ -23,12 +22,13 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.EdgeButton
@@ -36,9 +36,14 @@ import androidx.wear.compose.material3.EdgeButtonSize
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.IconButton
 import androidx.wear.compose.material3.IconButtonDefaults
+import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.ListHeaderDefaults
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
 import com.adamglin.PhosphorIcons
 import com.adamglin.phosphoricons.Fill
 import com.adamglin.phosphoricons.Regular
@@ -54,9 +59,8 @@ fun RingtoneSettingsScreen(
     viewModel: AddAlarmViewModel,
     backStack: SnapshotStateList<Any>
 ) {
-    val state = rememberScalingLazyListState()
-    val horizontalPadding = LocalConfiguration.current.screenWidthDp.dp * 0.052f
-    val verticalPadding = LocalConfiguration.current.screenHeightDp.dp * 0.16f
+    val columnState = rememberTransformingLazyColumnState()
+    val transformationSpec = rememberTransformationSpec()
     val selectedRingtoneUri by viewModel.ringtoneUri.collectAsState()
     val ringtoneTitle by viewModel.ringtoneTitle
     var isPlayingPreview by remember { mutableStateOf(false) }
@@ -68,12 +72,11 @@ fun RingtoneSettingsScreen(
     }
 
     ScreenScaffold(
-        scrollState = state,
-        contentPadding = PaddingValues(horizontal = horizontalPadding, vertical = verticalPadding),
+        scrollState = columnState,
         edgeButton = {
             EdgeButton(
                 modifier = Modifier.scrollable(
-                    state,
+                    columnState,
                     orientation = Orientation.Vertical,
                     reverseDirection = true,
                     overscrollEffect = rememberOverscrollEffect()
@@ -91,41 +94,64 @@ fun RingtoneSettingsScreen(
                 Text(
                     stringResource(R.string.select),
                     color = Color.White,
-                    style = MaterialTheme.typography.labelSmall
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
     ) { contentPadding ->
-        ScalingLazyColumn(
-            state = state,
+        TransformingLazyColumn(
+            state = columnState,
+            contentPadding = contentPadding,
             modifier = Modifier
                 .fillMaxSize()
                 .selectableGroup(),
-            autoCentering = null,
-            contentPadding = contentPadding,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item {
-                Text(
-                    text = stringResource(R.string.alarm_ringtone),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.padding(vertical = 2.dp)
-                )
+                ListHeader(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec)
+                        .minimumVerticalContentPadding(ListHeaderDefaults.minimumTopListContentPadding),
+                    transformation = SurfaceTransformation(transformationSpec)
+                ) {
+                    Text(
+                        text = stringResource(R.string.alarm_ringtone),
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                }
             }
             item {
                 Text(
                     text = ringtoneTitle ?: stringResource(R.string.silent_or_none),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.padding(vertical = 2.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .minimumVerticalContentPadding(ListHeaderDefaults.minimumBottomListContentPadding)
+                        .graphicsLayer {
+                            with(transformationSpec) {
+                                applyContentTransformation(scrollProgress)
+                            }
+                        }
                 )
             }
             item {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth()
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec)
+                        .minimumVerticalContentPadding(ButtonDefaults.minimumVerticalListContentPadding)
+                        .graphicsLayer {
+                            with(transformationSpec) {
+                                applyContainerTransformation(scrollProgress)
+                            }
+                        }
                 ) {
                     Button(
                         onClick = {
@@ -133,27 +159,30 @@ fun RingtoneSettingsScreen(
                             isPlayingPreview = false
                             backStack.add(RouteRingtonePicker)
                         },
-                        modifier = Modifier.fillMaxWidth(.7f),
+                        modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.filledVariantButtonColors(
                             containerColor = MaterialTheme.colorScheme.secondary
-                        )
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        ),
+                        icon = {
                             Icon(
                                 imageVector = PhosphorIcons.Regular.MusicNote,
                                 contentDescription = stringResource(R.string.description_change_sound),
-                                tint = Color.Black
+                                tint = Color.Black,
+                                modifier = Modifier.size(ButtonDefaults.IconSize)
                             )
+                        },
+                        label = {
                             Text(
                                 stringResource(R.string.selected_ringtone),
                                 color = Color.Black,
                                 style = MaterialTheme.typography.labelSmall,
-                                modifier = Modifier.padding(start = 8.dp)
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
-                    }
-                    Spacer(Modifier.width(2.dp))
+                    )
                     if (selectedRingtoneUri != null) {
+                        Spacer(Modifier.width(2.dp))
                         IconButton(
                             onClick = {
                                 if (isPlayingPreview) {
