@@ -5,10 +5,12 @@ import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.wear.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -17,20 +19,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.EdgeButtonSize
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TextToggleButton
 import androidx.wear.compose.material3.TextToggleButtonDefaults
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
 import davi.android.alarmapp.R
 import davi.android.alarmapp.core.Constants
 import davi.android.alarmapp.presentation.navigation.RouteSplash
@@ -43,9 +50,8 @@ fun AlarmDaysWeekScreen(
     addAlarmViewModel: AddAlarmViewModel = viewModel(),
     backStack: SnapshotStateList<Any>
 ) {
-    val state = rememberScalingLazyListState()
-    val horizontalPadding = LocalConfiguration.current.screenWidthDp.dp * 0.052f
-    val verticalPadding = LocalConfiguration.current.screenHeightDp.dp * 0.16f
+    val columnState = rememberTransformingLazyColumnState()
+    val transformationSpec = rememberTransformationSpec()
 
     val toggleBtColor = TextToggleButtonDefaults.colors(
         checkedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
@@ -71,12 +77,11 @@ fun AlarmDaysWeekScreen(
     val satString = stringResource(R.string.sat)
 
     ScreenScaffold(
-        scrollState = state,
-        contentPadding = PaddingValues(horizontal = horizontalPadding, vertical = verticalPadding),
+        scrollState = columnState,
         edgeButton = {
             EdgeButton(
                 modifier = Modifier.scrollable(
-                    state,
+                    columnState,
                     orientation = Orientation.Vertical,
                     reverseDirection = true,
                     overscrollEffect = rememberOverscrollEffect()
@@ -89,22 +94,41 @@ fun AlarmDaysWeekScreen(
                     containerColor = MaterialTheme.colorScheme.primaryContainer
                 ),
             ) {
-                Text(stringResource(R.string.save))
+                Text(
+                    stringResource(R.string.save),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
-        })
-    { contentPadding ->
-        ScalingLazyColumn(
-            state = state,
+        }
+    ) { contentPadding ->
+        val layoutDirection = LocalLayoutDirection.current
+        TransformingLazyColumn(
+            state = columnState,
+            contentPadding = PaddingValues(
+                start = contentPadding.calculateStartPadding(layoutDirection),
+                top = 12.dp,
+                end = contentPadding.calculateEndPadding(layoutDirection),
+                bottom = contentPadding.calculateBottomPadding()
+            ),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .selectableGroup(),
-            autoCentering = null,
-            contentPadding = contentPadding,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec)
+                        .graphicsLayer {
+                            with(transformationSpec) {
+                                applyContainerTransformation(scrollProgress)
+                            }
+                        }
+                ) {
                     TextToggleButton(
                         checked = dayDomingo,
                         onCheckedChange = {
@@ -120,7 +144,8 @@ fun AlarmDaysWeekScreen(
                     ) {
                         Text(
                             sunString,
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
                         )
                     }
                     TextToggleButton(
@@ -138,13 +163,24 @@ fun AlarmDaysWeekScreen(
                     ) {
                         Text(
                             monString,
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
                         )
                     }
                 }
             }
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec)
+                        .graphicsLayer {
+                            with(transformationSpec) {
+                                applyContainerTransformation(scrollProgress)
+                            }
+                        }
+                ) {
                     TextToggleButton(
                         checked = dayTerca,
                         onCheckedChange = {
@@ -160,7 +196,8 @@ fun AlarmDaysWeekScreen(
                     ) {
                         Text(
                             tueString,
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
                         )
                     }
                     TextToggleButton(
@@ -178,7 +215,8 @@ fun AlarmDaysWeekScreen(
                     ) {
                         Text(
                             wedString,
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
                         )
                     }
                     TextToggleButton(
@@ -196,13 +234,24 @@ fun AlarmDaysWeekScreen(
                     ) {
                         Text(
                             thuString,
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
                         )
                     }
                 }
             }
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec)
+                        .graphicsLayer {
+                            with(transformationSpec) {
+                                applyContainerTransformation(scrollProgress)
+                            }
+                        }
+                ) {
                     TextToggleButton(
                         checked = daySexta,
                         onCheckedChange = {
@@ -218,7 +267,8 @@ fun AlarmDaysWeekScreen(
                     ) {
                         Text(
                             friString,
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
                         )
                     }
                     TextToggleButton(
@@ -236,7 +286,8 @@ fun AlarmDaysWeekScreen(
                     ) {
                         Text(
                             satString,
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
                         )
                     }
                 }

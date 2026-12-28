@@ -74,6 +74,7 @@
         \n\n6. Ley aplicable y jurisdicción\nEstos Términos de Uso se rigen e interpretan de acuerdo con las leyes de Brasil, sin aplicar normas sobre conflictos de leyes.
         \n\n7. Contacto\nSi tienes preguntas sobre estos Términos de Uso, escríbenos al correo: davigomesflorencio@gmail.com
     </string>
+    <string name="portfolio_title">Sitio web</string>
     <string name="permission_alarm_exact_necessary">Se necesita el permiso de alarma exacta</string>
     <string name="text_dialog_permission_alarm_exact">La app necesita permiso para programar alarmas exactas y funcionar correctamente. Concede este permiso en los ajustes del sistema.</string>
     <string name="go_settings">Abrir ajustes</string>
