@@ -66,7 +66,7 @@ fun Settings(
                 context.packageName,
                 PackageManager.PackageInfoFlags.of(0)
             ).versionName
-        }.getOrNull().orEmpty().ifBlank { "1.6.3" }
+        }.getOrNull().orEmpty().ifBlank { "1.6.4" }
     }
 
     ScreenScaffold(
